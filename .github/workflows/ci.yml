@@ -30,5 +30,8 @@ jobs:
       - name: CLI smoke test (demo data)
         shell: pwsh
         run: |
+          # Exit code 2 means "updates available" (SPEC 7): do not let PowerShell treat it as a failure.
+          $PSNativeCommandUseErrorActionPreference = $false
           dotnet src/FenoUpdater.Cli/bin/Release/net11.0-windows/fenoupdater.dll scan --demo --json | Out-Null
           if ($LASTEXITCODE -ne 2) { throw "Expected exit code 2 (updates available), got $LASTEXITCODE" }
+          exit 0
