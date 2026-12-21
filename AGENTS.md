@@ -13,13 +13,14 @@ Feno Updater is an open-source Windows 10/11 utility that scans the hardware, re
 - GUI: **WPF** with the .NET Fluent theme, MVVM via `CommunityToolkit.Mvvm`.
 - CLI: `System.CommandLine`.
 - Windows APIs: WMI (`System.Management`), SetupAPI / `newdev.dll` P/Invoke (`UpdateDriverForPlugAndPlayDevices`), `pnputil`, Windows Update Agent COM API, `SRSetRestorePoint`, `Win32_EncryptableVolume`, `GetSystemPowerStatus`, Task Scheduler.
-- Tests: xUnit with built-in `Assert.*` (no third-party assertion libraries).
+- Tests: xUnit v3 on Microsoft.Testing.Platform (set in `global.json`), built-in `Assert.*` only.
+- Package versions are central in `Directory.Packages.props`; shared build settings in `Directory.Build.props` (warnings as errors, `EnableWindowsTargeting`).
 - Localisation: `.resx` resources, `it` and `en` (neutral = `en`).
 
 ## Solution layout (target)
 
 ```
-FenoUpdater.sln
+FenoUpdater.slnx
 src/
   FenoUpdater.Core/        net11.0         platform-neutral: models, version compare, source policy,
                                             catalog parsers (Dell/HP XML), update planner, interfaces
@@ -31,8 +32,9 @@ src/
 tests/
   FenoUpdater.Core.Tests/        runs everywhere (macOS, Linux, Windows CI)
   FenoUpdater.Windows.Tests/     Windows only
-  fixtures/                       sample catalogs (trimmed, real format)
-docs/SPEC.md
+  fixtures/                       real vendor catalogs, trimmed (see tests/fixtures/README.md)
+docs/SPEC.md                      product decisions
+docs/providers/<id>.md            one research + design note per driver source
 ```
 
 `Core` must **not** reference Windows-only APIs. Everything Windows-specific sits behind an interface in `Core` and is implemented in `FenoUpdater.Windows`. This keeps Core + its tests buildable and runnable on macOS.
@@ -73,7 +75,9 @@ Any change touching install, elevation, firmware or BitLocker must keep all of t
 - Long operations: progress exposed via UIA (live region / `AutomationProperties.LiveSetting`), cancellable, never time-limited.
 - Dialogs: focus moves into the dialog, returns to the origin on close; destructive/risky buttons are never the default button.
 - CLI: no colour-only meaning, honour `NO_COLOR`, no spinners when stdout is not a TTY, plain text with `--json` or redirected output.
-- All user-visible strings come from `.resx` (it + en). No string concatenation for sentences: use format strings.
+- All user-visible strings come from `.resx` (it + en). No string concatenation for sentences: use format strings. Avoid singular/plural traps: prefer "Devices found: {0}" over "{0} devices found".
+- Status messages use the `a11y:LiveRegion.Announce` attached property (WPF does not announce text changes by itself). Never bind `AutomationProperties.Name` to the same text.
+- `IsDefault` only on read-only actions; never on install/update/firmware buttons. Access keys (`_`) live in the localised string.
 
 The `accessibility-reviewer` agent audits XAML and CLI output against this list.
 
@@ -86,13 +90,16 @@ The `accessibility-reviewer` agent audits XAML and CLI output against this list.
 ## Commands
 
 ```bash
-dotnet build FenoUpdater.sln
-dotnet test tests/FenoUpdater.Core.Tests          # any OS
-dotnet test tests/FenoUpdater.Windows.Tests       # Windows only
+dotnet build FenoUpdater.slnx
+dotnet test --project tests/FenoUpdater.Core.Tests       # any OS
+dotnet test --project tests/FenoUpdater.Windows.Tests    # WMI tests are skipped outside Windows
 dotnet run --project src/FenoUpdater.Cli -- scan --json
-dotnet run --project src/FenoUpdater.Gui
-dotnet format --verify-no-changes
+dotnet run --project src/FenoUpdater.Cli -- scan --demo --lang it   # sample data, works on macOS
+dotnet run --project src/FenoUpdater.Gui                            # Windows only
+dotnet format FenoUpdater.slnx --verify-no-changes
 ```
+
+CI (`.github/workflows/ci.yml`) builds and runs both test projects on `windows-latest` for every push and pull request.
 
 ## Conventions
 
@@ -102,5 +109,7 @@ dotnet format --verify-no-changes
 - No `Process.Start` with string-concatenated arguments: use `ArgumentList`.
 - Parsers get tests with trimmed **real** catalog samples in `tests/fixtures/`, never invented formats.
 - New provider → follow the `add-driver-provider` skill.
-- Keep CLI and GUI behaviour identical: both call the same Core services; no business logic in view models or command handlers.
+- Keep CLI and GUI behaviour identical: both call the same Core services (`ScanService`, `UpdatePlanner`); no business logic in view models or command handlers.
+- GUI strings: the strongly typed resource generator does not run in WPF's markup-compile pass, so `src/FenoUpdater.Gui/Resources/Strings.cs` is hand-written: add a property for every new key. CLI uses the generated class.
+- Fail closed: a candidate without a valid SHA-256 cannot be constructed (except Windows Update); `UpdatePlan.Items` only ever contains installable items, source changes wait in `PendingConfirmation`.
 - Conventional Commits (`feat:`, `fix:`, `docs:` …). Small PRs.

@@ -35,6 +35,6 @@ At minimum:
 - malformed/empty catalog → empty result + logged warning, never a crash.
 
 ## 6. Verify
-- `dotnet build` and `dotnet test tests/FenoUpdater.Core.Tests`: report real output.
+- `dotnet build` and `dotnet test --project tests/FenoUpdater.Core.Tests`: report real output.
 - Run the `safety-reviewer` agent on the diff (downloads/integrity).
 - Use the `windows-test-runbook` skill to give the user the checks to run on the real machine (`fenoupdater list --source <id> --json --dry-run`).
