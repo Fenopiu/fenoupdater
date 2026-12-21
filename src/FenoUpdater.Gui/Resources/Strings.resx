@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Title" xml:space="preserve">
+    <value>Feno Updater</value>
+  </data>
+  <data name="Main_Heading" xml:space="preserve">
+    <value>Feno Updater</value>
+  </data>
+  <data name="Main_Intro" xml:space="preserve">
+    <value>Early preview: this window only checks that hardware scanning works on this computer. Driver sources and updates come next.</value>
+  </data>
+  <data name="Main_ScanButton" xml:space="preserve">
+    <value>_Scan this computer</value>
+  </data>
+  <data name="Main_Scanning" xml:space="preserve">
+    <value>Scanning devices and drivers…</value>
+  </data>
+  <data name="Main_ScanResult" xml:space="preserve">
+    <value>{0}. Devices found: {1}. With an installed driver: {2}.</value>
+    <comment>0 manufacturer and model, 1 device count, 2 devices with a driver</comment>
+  </data>
+  <data name="Main_ScanCancelled" xml:space="preserve">
+    <value>Scan cancelled.</value>
+  </data>
+  <data name="Main_ScanFailed" xml:space="preserve">
+    <value>The scan could not finish. Try again; if it keeps failing, open the log folder and report the problem on GitHub.</value>
+  </data>
+  <data name="Main_CancelButton" xml:space="preserve">
+    <value>_Cancel</value>
+  </data>
+</root>

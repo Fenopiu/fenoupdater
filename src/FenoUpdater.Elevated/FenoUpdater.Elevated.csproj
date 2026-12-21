@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Elevated helper (SPEC §4.4): started through UAC only to install, create restore points and
+    handle BitLocker. It must re-verify every input itself (AGENTS.md, safety invariant 3).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <RootNamespace>FenoUpdater.Elevated</RootNamespace>
+    <AssemblyName>FenoUpdater.Elevated</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../FenoUpdater.Core/FenoUpdater.Core.csproj" />
+    <ProjectReference Include="../FenoUpdater.Windows/FenoUpdater.Windows.csproj" />
+  </ItemGroup>
+
+</Project>

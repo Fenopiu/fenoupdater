@@ -2,7 +2,9 @@
   <Folder Name="/src/">
     <Project Path="src/FenoUpdater.Core/FenoUpdater.Core.csproj" />
     <Project Path="src/FenoUpdater.Windows/FenoUpdater.Windows.csproj" />
+    <Project Path="src/FenoUpdater.Elevated/FenoUpdater.Elevated.csproj" />
     <Project Path="src/FenoUpdater.Cli/FenoUpdater.Cli.csproj" />
+    <Project Path="src/FenoUpdater.Gui/FenoUpdater.Gui.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/FenoUpdater.Core.Tests/FenoUpdater.Core.Tests.csproj" />

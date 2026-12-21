@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Title" xml:space="preserve">
+    <value>Feno Updater</value>
+  </data>
+  <data name="Main_Heading" xml:space="preserve">
+    <value>Feno Updater</value>
+  </data>
+  <data name="Main_Intro" xml:space="preserve">
+    <value>Anteprima iniziale: questa finestra verifica solo che la scansione dell'hardware funzioni su questo computer. Fonti dei driver e aggiornamenti arriveranno dopo.</value>
+  </data>
+  <data name="Main_ScanButton" xml:space="preserve">
+    <value>_Analizza questo computer</value>
+  </data>
+  <data name="Main_Scanning" xml:space="preserve">
+    <value>Analisi di dispositivi e driver in corso…</value>
+  </data>
+  <data name="Main_ScanResult" xml:space="preserve">
+    <value>{0}. Dispositivi trovati: {1}. Con un driver installato: {2}.</value>
+  </data>
+  <data name="Main_ScanCancelled" xml:space="preserve">
+    <value>Analisi annullata.</value>
+  </data>
+  <data name="Main_ScanFailed" xml:space="preserve">
+    <value>L'analisi non è stata completata. Riprova; se il problema continua, apri la cartella dei log e segnala il problema su GitHub.</value>
+  </data>
+  <data name="Main_CancelButton" xml:space="preserve">
+    <value>A_nnulla</value>
+  </data>
+</root>
