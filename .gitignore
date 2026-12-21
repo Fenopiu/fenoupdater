@@ -1,0 +1,25 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.DotSettings.user
+TestResults/
+publish/
+artifacts/
+
+## IDE / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+## Claude Code local settings
+.claude/settings.local.json
+
+## Never commit downloaded vendor packages
+tests/fixtures/**/*.exe
+tests/fixtures/**/*.cab
+tests/fixtures/**/*.zip
