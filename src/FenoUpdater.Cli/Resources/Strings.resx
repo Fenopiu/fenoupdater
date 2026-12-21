@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Root_Description" xml:space="preserve">
+    <value>Feno Updater: find and install driver updates from official sources.</value>
+  </data>
+  <data name="Scan_Description" xml:space="preserve">
+    <value>Scan the hardware and show installed drivers and available versions.</value>
+  </data>
+  <data name="Option_Json" xml:space="preserve">
+    <value>Print machine-readable JSON instead of text.</value>
+  </data>
+  <data name="Option_All" xml:space="preserve">
+    <value>Show every device, not only those with updates.</value>
+  </data>
+  <data name="Option_Lang" xml:space="preserve">
+    <value>Language of the messages: en or it.</value>
+  </data>
+  <data name="Option_Demo" xml:space="preserve">
+    <value>Use built-in sample data instead of this computer (for testing).</value>
+  </data>
+  <data name="Error_WindowsOnly" xml:space="preserve">
+    <value>Scanning needs Windows. Run Feno Updater on Windows, or use --demo to preview with sample data.</value>
+  </data>
+  <data name="Header_System" xml:space="preserve">
+    <value>{0} {1} · Windows {2} · {3}</value>
+    <comment>0 manufacturer, 1 model, 2 OS version, 3 architecture</comment>
+  </data>
+  <data name="Summary_Updates" xml:space="preserve">
+    <value>Updates from the current sources: {0}. Devices scanned: {1}.</value>
+    <comment>0 number of devices with an update from the same source, 1 devices scanned</comment>
+  </data>
+  <data name="Summary_None" xml:space="preserve">
+    <value>No updates from the current sources. Devices scanned: {0}.</value>
+    <comment>0 devices scanned</comment>
+  </data>
+  <data name="Device_Installed" xml:space="preserve">
+    <value>Installed: {0} ({1})</value>
+    <comment>0 version, 1 date or 'date unknown'</comment>
+  </data>
+  <data name="Device_NoDriver" xml:space="preserve">
+    <value>No driver installed</value>
+  </data>
+  <data name="Device_DateUnknown" xml:space="preserve">
+    <value>date unknown</value>
+  </data>
+  <data name="Source_Certain" xml:space="preserve">
+    <value>Source: {0}</value>
+    <comment>0 source name</comment>
+  </data>
+  <data name="Source_Probable" xml:space="preserve">
+    <value>Probable source: {0} (same version also offered by {1})</value>
+    <comment>0 source name, 1 other source names</comment>
+  </data>
+  <data name="Source_Unknown" xml:space="preserve">
+    <value>Source not determined</value>
+  </data>
+  <data name="Option_Update" xml:space="preserve">
+    <value>Update: {0} from {1}</value>
+    <comment>0 version, 1 source name</comment>
+  </data>
+  <data name="Option_Previous" xml:space="preserve">
+    <value>Previous: {0} from {1}</value>
+    <comment>0 version, 1 source name</comment>
+  </data>
+  <data name="Tag_Recommended" xml:space="preserve">
+    <value>recommended</value>
+  </data>
+  <data name="Tag_Newest" xml:space="preserve">
+    <value>newest</value>
+  </data>
+  <data name="Tag_SameSource" xml:space="preserve">
+    <value>same source</value>
+  </data>
+  <data name="Tag_Firmware" xml:space="preserve">
+    <value>firmware: install separately</value>
+  </data>
+  <data name="Tag_SourceChange" xml:space="preserve">
+    <value>switches source: needs confirmation</value>
+  </data>
+  <data name="Tag_UpdateAllTarget" xml:space="preserve">
+    <value>chosen by Update all</value>
+  </data>
+  <data name="Option_NoColor" xml:space="preserve">
+    <value>Disable colours (output is plain text anyway).</value>
+  </data>
+  <data name="Error_Cancelled" xml:space="preserve">
+    <value>Cancelled.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>The scan could not finish: {0}. Try again; if it keeps failing, report it on GitHub with the output of --json.</value>
+    <comment>0 short error description</comment>
+  </data>
+  <data name="Class_Net" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="Class_Display" xml:space="preserve">
+    <value>Video card</value>
+  </data>
+  <data name="Class_MEDIA" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="Class_AudioEndpoint" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="Class_Bluetooth" xml:space="preserve">
+    <value>Bluetooth</value>
+  </data>
+  <data name="Class_Camera" xml:space="preserve">
+    <value>Camera</value>
+  </data>
+  <data name="Class_Image" xml:space="preserve">
+    <value>Camera</value>
+  </data>
+  <data name="Class_HIDClass" xml:space="preserve">
+    <value>Input devices</value>
+  </data>
+  <data name="Class_Keyboard" xml:space="preserve">
+    <value>Keyboard</value>
+  </data>
+  <data name="Class_Mouse" xml:space="preserve">
+    <value>Mouse and touchpad</value>
+  </data>
+  <data name="Class_Firmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="Class_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Class_SoftwareComponent" xml:space="preserve">
+    <value>Software component</value>
+  </data>
+  <data name="Class_USB" xml:space="preserve">
+    <value>USB</value>
+  </data>
+  <data name="Class_DiskDrive" xml:space="preserve">
+    <value>Storage</value>
+  </data>
+  <data name="Class_SCSIAdapter" xml:space="preserve">
+    <value>Storage controller</value>
+  </data>
+  <data name="Class_Biometric" xml:space="preserve">
+    <value>Biometrics</value>
+  </data>
+  <data name="Class_Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+</root>

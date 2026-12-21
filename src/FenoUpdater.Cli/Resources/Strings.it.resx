@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Root_Description" xml:space="preserve">
+    <value>Feno Updater: trova e installa gli aggiornamenti dei driver dalle fonti ufficiali.</value>
+  </data>
+  <data name="Scan_Description" xml:space="preserve">
+    <value>Analizza l'hardware e mostra i driver installati e le versioni disponibili.</value>
+  </data>
+  <data name="Option_Json" xml:space="preserve">
+    <value>Stampa JSON leggibile da programmi invece del testo.</value>
+  </data>
+  <data name="Option_All" xml:space="preserve">
+    <value>Mostra tutti i dispositivi, non solo quelli con aggiornamenti.</value>
+  </data>
+  <data name="Option_Lang" xml:space="preserve">
+    <value>Lingua dei messaggi: en o it.</value>
+  </data>
+  <data name="Option_Demo" xml:space="preserve">
+    <value>Usa dati di esempio invece di questo computer (per i test).</value>
+  </data>
+  <data name="Error_WindowsOnly" xml:space="preserve">
+    <value>La scansione richiede Windows. Esegui Feno Updater su Windows, oppure usa --demo per un'anteprima con dati di esempio.</value>
+  </data>
+  <data name="Header_System" xml:space="preserve">
+    <value>{0} {1} · Windows {2} · {3}</value>
+  </data>
+  <data name="Summary_Updates" xml:space="preserve">
+    <value>Aggiornamenti dalle fonti attuali: {0}. Dispositivi analizzati: {1}.</value>
+  </data>
+  <data name="Summary_None" xml:space="preserve">
+    <value>Nessun aggiornamento dalle fonti attuali. Dispositivi analizzati: {0}.</value>
+  </data>
+  <data name="Device_Installed" xml:space="preserve">
+    <value>Installato: {0} ({1})</value>
+  </data>
+  <data name="Device_NoDriver" xml:space="preserve">
+    <value>Nessun driver installato</value>
+  </data>
+  <data name="Device_DateUnknown" xml:space="preserve">
+    <value>data sconosciuta</value>
+  </data>
+  <data name="Source_Certain" xml:space="preserve">
+    <value>Fonte: {0}</value>
+  </data>
+  <data name="Source_Probable" xml:space="preserve">
+    <value>Fonte probabile: {0} (stessa versione disponibile anche da {1})</value>
+  </data>
+  <data name="Source_Unknown" xml:space="preserve">
+    <value>Fonte non determinata</value>
+  </data>
+  <data name="Option_Update" xml:space="preserve">
+    <value>Aggiornamento: {0} da {1}</value>
+  </data>
+  <data name="Option_Previous" xml:space="preserve">
+    <value>Precedente: {0} da {1}</value>
+  </data>
+  <data name="Tag_Recommended" xml:space="preserve">
+    <value>consigliata</value>
+  </data>
+  <data name="Tag_Newest" xml:space="preserve">
+    <value>più recente</value>
+  </data>
+  <data name="Tag_SameSource" xml:space="preserve">
+    <value>stessa fonte</value>
+  </data>
+  <data name="Tag_Firmware" xml:space="preserve">
+    <value>firmware: installazione separata</value>
+  </data>
+  <data name="Tag_SourceChange" xml:space="preserve">
+    <value>cambia fonte: richiede conferma</value>
+  </data>
+  <data name="Tag_UpdateAllTarget" xml:space="preserve">
+    <value>scelta da Aggiorna tutto</value>
+  </data>
+  <data name="Option_NoColor" xml:space="preserve">
+    <value>Disattiva i colori (l'output è comunque testo semplice).</value>
+  </data>
+  <data name="Error_Cancelled" xml:space="preserve">
+    <value>Operazione annullata.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>La scansione non è stata completata: {0}. Riprova; se il problema continua, segnalalo su GitHub allegando l'output di --json.</value>
+  </data>
+  <data name="Class_Net" xml:space="preserve">
+    <value>Rete</value>
+  </data>
+  <data name="Class_Display" xml:space="preserve">
+    <value>Scheda video</value>
+  </data>
+  <data name="Class_MEDIA" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="Class_AudioEndpoint" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="Class_Bluetooth" xml:space="preserve">
+    <value>Bluetooth</value>
+  </data>
+  <data name="Class_Camera" xml:space="preserve">
+    <value>Fotocamera</value>
+  </data>
+  <data name="Class_Image" xml:space="preserve">
+    <value>Fotocamera</value>
+  </data>
+  <data name="Class_HIDClass" xml:space="preserve">
+    <value>Dispositivi di input</value>
+  </data>
+  <data name="Class_Keyboard" xml:space="preserve">
+    <value>Tastiera</value>
+  </data>
+  <data name="Class_Mouse" xml:space="preserve">
+    <value>Mouse e touchpad</value>
+  </data>
+  <data name="Class_Firmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="Class_System" xml:space="preserve">
+    <value>Sistema</value>
+  </data>
+  <data name="Class_SoftwareComponent" xml:space="preserve">
+    <value>Componente software</value>
+  </data>
+  <data name="Class_USB" xml:space="preserve">
+    <value>USB</value>
+  </data>
+  <data name="Class_DiskDrive" xml:space="preserve">
+    <value>Archiviazione</value>
+  </data>
+  <data name="Class_SCSIAdapter" xml:space="preserve">
+    <value>Controller di archiviazione</value>
+  </data>
+  <data name="Class_Biometric" xml:space="preserve">
+    <value>Biometria</value>
+  </data>
+  <data name="Class_Other" xml:space="preserve">
+    <value>Altro</value>
+  </data>
+</root>
