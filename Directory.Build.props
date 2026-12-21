@@ -1,0 +1,21 @@
+<Project>
+  <!-- Shared settings for every project in the repository. -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <Deterministic>true</Deterministic>
+    <!-- Lets macOS/Linux compile (not run) the -windows and WPF projects. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <NeutralLanguage>en</NeutralLanguage>
+    <SatelliteResourceLanguages>en;it</SatelliteResourceLanguages>
+    <Authors>Luca Fenopiu Bonello</Authors>
+    <Product>Feno Updater</Product>
+    <Copyright>Copyright (c) 2026 Luca Bonello</Copyright>
+    <RepositoryUrl>https://github.com/Fenopiu/fenoupdater</RepositoryUrl>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+</Project>
