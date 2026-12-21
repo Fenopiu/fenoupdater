@@ -31,8 +31,9 @@ Windows 10 22H2 o Windows 11 (x64 o ARM64).
 Richiede l'[SDK .NET 11](https://dotnet.microsoft.com/download).
 
 ```bash
-dotnet build FenoUpdater.sln
-dotnet test tests/FenoUpdater.Core.Tests
+dotnet build FenoUpdater.slnx
+dotnet test --project tests/FenoUpdater.Core.Tests
+dotnet run --project src/FenoUpdater.Cli -- scan --demo --lang it   # anteprima con dati di esempio, su qualsiasi sistema
 ```
 
 ## Avvertenza

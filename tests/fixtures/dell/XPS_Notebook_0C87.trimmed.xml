@@ -1,0 +1,788 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trimmed from the real Dell catalog XPS_Notebook_0C87.cab (version 2026.12.18), downloaded
+     2026-12-21 from https://downloads.dell.com. Converted from UTF-16 to UTF-8; components kept verbatim:
+     2 BIOS releases, 2 Intel Wi-Fi releases (SWC ids), Realtek USB audio (USB ids, Win10+11),
+     Realtek Audio (PCI ids from PCIInfo only). See docs/providers/dell.md. -->
+<Manifest baseLocation="downloads.dell.com" dateTime="2026-12-18T06:59:26-06:00" identifier="ced5b145-1e05-48b7-be1a-6ec6597b60da" releaseID="D0T8G" version="2026.12.18" xmlns="openmanage/cm/dm">
+  <SoftwareComponent schemaVersion="3.0" releaseID="D8XNH" releaseDate="December 18, 2024" vendorVersion="1.12.0" dellVersion="1.12.0" packageType="LWXP" path="FOLDER12359549M/1/XPS_9340_1.12.0.exe" packageID="D8XNH" dateTime="2024-11-05T01:36:20-06:00" size="27432064" identifier="a5c13b6e-fd7c-4290-8319-868d5c9a199d">
+    <Name>
+      <Display lang="en"><![CDATA[Dell XPS 9340 System BIOS]]></Display>
+    </Name>
+    <ComponentType value="BIOS">
+      <Display lang="en"><![CDATA[BIOS]]></Display>
+    </ComponentType>
+    <Description>
+      <Display lang="en"><![CDATA[This package contains the Dell system BIOS update. BIOS is a firmware package that is embedded on a small memory chip on the system board. It controls the keyboard, monitor, disk drives, and other devices.]]></Display>
+    </Description>
+    <Category value="BI">
+      <Display lang="en"><![CDATA[BIOS]]></Display>
+    </Category>
+    <SupportedDevices>
+      <Device componentID="159" embedded="false">
+        <Display><![CDATA[XPS 13 9340]]></Display>
+      </Device>
+    </SupportedDevices>
+    <SupportedSystems>
+      <Brand key="53" prefix="XPSNOTEBOOK">
+        <Display lang="en"><![CDATA[XPS Notebook]]></Display>
+        <Model systemID="0C87">
+          <Display lang="en"><![CDATA[XPS 13 9340]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=D8XNH">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="1">
+      <Display lang="en"><![CDATA[Recommended]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">5b9ccaa5e9fa17e787ec04dc2c5813c9</Hash>
+      <Hash algorithm="SHA256">59c67910da5932058432f03e8140e1da5e1e110e92048f7e14e245ee9c1ed9ef</Hash>
+      <Hash algorithm="SHA1">0cbb29f79e8946466e644d234fce6a95e05399aa</Hash>
+    </Cryptography>
+  </SoftwareComponent>
+  <SoftwareComponent schemaVersion="3.0" releaseID="K2KXT" releaseDate="November 24, 2026" vendorVersion="1.31.1" dellVersion="1.31.1" packageType="LWXP" path="FOLDER15158201M/1/XPS_9340_1.31.1.exe" packageID="K2KXT" dateTime="2026-09-21T07:52:27-05:00" size="26492440" identifier="7923057e-1ab3-480e-8f50-7e82807a5a5c">
+    <Name>
+      <Display lang="en"><![CDATA[Dell XPS 9340 System BIOS]]></Display>
+    </Name>
+    <ComponentType value="BIOS">
+      <Display lang="en"><![CDATA[BIOS]]></Display>
+    </ComponentType>
+    <Description>
+      <Display lang="en"><![CDATA[This package contains the Dell system BIOS update. BIOS is a firmware package that is embedded on a small memory chip on the system board. It controls the keyboard, monitor, disk drives, and other devices. This update addresses the Dell Security Advisories (DSA). A security advisory is a statement when a security vulnerability impacts a product, and a remedy is available for the vulnerability.]]></Display>
+    </Description>
+    <Category value="BI">
+      <Display lang="en"><![CDATA[BIOS]]></Display>
+    </Category>
+    <SupportedDevices>
+      <Device componentID="159" embedded="false">
+        <Display><![CDATA[XPS 13 9340]]></Display>
+      </Device>
+    </SupportedDevices>
+    <SupportedSystems>
+      <Brand key="53" prefix="XPSNOTEBOOK">
+        <Display lang="en"><![CDATA[XPS Notebook]]></Display>
+        <Model systemID="0C87">
+          <Display lang="en"><![CDATA[XPS 13 9340]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=K2KXT">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="2">
+      <Display lang="en"><![CDATA[Urgent]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">24702ade4ae2f08329de67616e464a37</Hash>
+      <Hash algorithm="SHA256">d3c8218003de4efc4e03fa635716f99d7233f1014e60b876b47f2538f325b57e</Hash>
+      <Hash algorithm="SHA1">e0db107f0f940be214ba764c4a6514bb2bc2b772</Hash>
+    </Cryptography>
+  </SoftwareComponent>
+  <SoftwareComponent schemaVersion="3.0" releaseID="W37H4" releaseDate="March 01, 2025" vendorVersion="35.24.1298" dellVersion="A13" packageType="LWXP" path="FOLDER11583031M/3/Intel-BE202-BE200-AX211-and-Killer-1750-1690-1675-1650_W37H4_WIN_35.24.1298_A13_02.EXE" packageID="W37H4" dateTime="2024-02-01T06:41:21-06:00" size="261928064" identifier="a74adb4e-14ed-43d2-b485-d85ba44fc6ff" baseBuildNumber="0">
+    <Name>
+      <Display lang="en"><![CDATA[Intel BE202/BE200/AX211 and Killer 1750/1690/1675/1650 Wi-Fi Controller Driver and Killer Intelligence Center Application]]></Display>
+    </Name>
+    <ComponentType value="DRVR">
+      <Display lang="en"><![CDATA[Driver]]></Display>
+    </ComponentType>
+    <Description>
+      <Display lang="en"><![CDATA[This package contains the Intel BE202, BE200, AX211 and Killer 1750, 1690, 1675, and 1650 Wi-Fi driver and Killer Intelligence Center application. Wireless drivers help your operating system to communicate with wireless devices such as wireless cards and network interface controllers. Killer Intelligence Center is an interface with features that enables you to review and manage the system networking performance.]]></Display>
+    </Description>
+    <Category value="NI">
+      <Display lang="en"><![CDATA[Network]]></Display>
+    </Category>
+    <SupportedDCHDevices>
+      <Device componentID="16048" guid="036a6e0c-1394-4055-aac0-2512ab906c25" infType="base" componentType="DRVR" version="23.30.0.6">
+        <PCIInfo deviceID="54F0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="34F0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="43F0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="A0F0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="7E40" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="43F0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="31DC" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="51F1" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="4DF0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="43F0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="34F0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="7A70" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="A0F0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="43F0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="A370" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="7A70" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="9DF0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="02F0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="2526" vendorID="8086" subDeviceID="1550" subVendorID="1A56" />
+        <PCIInfo deviceID="A0F0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="7A70" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="2723" vendorID="8086" subDeviceID="1653" subVendorID="1A56" />
+        <PCIInfo deviceID="4DF0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="9DF0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="7F70" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="54F0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="51F0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="51F1" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="51F0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="7AF0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="2726" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="A370" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="7F70" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="34F0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="51F1" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="3DF0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="51F0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="30DC" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="7AF0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="34F0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="02F0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="2526" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="54F0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="51F0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="3DF0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="06F0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="7A70" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="06F0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="4DF0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="06F0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="4DF0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="54F0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="7AF0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="51F1" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="2526" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="02F0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="06F0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="7AF0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="2723" vendorID="8086" subDeviceID="1654" subVendorID="1A56" />
+        <PCIInfo deviceID="2726" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="30DC" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="31DC" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="7F70" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="3DF0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="7F70" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="3DF0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="A0F0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="02F0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="7E40" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+      </Device>
+      <Device componentID="16048" guid="1694649d-2213-472a-9b3f-6f94cfd12e66" infType="extension" componentType="DRVR" id="{5AFF9434-8CF0-4FBA-AA68-6669000CB34A}" version="3.1524.121.1" />
+      <Device componentID="16048" guid="66b62fe9-9eb4-4fff-84fc-8820bddb4fa2" infType="component" componentType="DRVR" version="3.1524.121.1">
+        <Generic>SWC\VID_1A56&amp;PID_1000&amp;SID_0001</Generic>
+        <Generic>SWC\VID_1A56&amp;PID_1000&amp;SID_0002</Generic>
+        <Generic>SWC\VID_1A56&amp;PID_1000&amp;SID_0003</Generic>
+        <Generic>SWC\VID_1A56&amp;PID_1000&amp;SID_0004</Generic>
+        <Generic>SWC\VID_1A56&amp;PID_1000&amp;SID_0005</Generic>
+        <Generic>SWC\VID_1A56&amp;PID_1000&amp;SID_0006</Generic>
+        <Generic>SWC\VID_1A56&amp;PID_1001&amp;SID_0001</Generic>
+      </Device>
+      <Device componentID="16048" guid="81db6d48-de55-4a7e-8fe9-a0a484d91fca" infType="extension" componentType="DRVR" id="{4d3c822d-417d-4b03-b562-cd33f5fda354}" version="23.1010.0.3" />
+      <Device componentID="16048" guid="8a807a70-87b1-4ff2-8699-62259dff6135" infType="base" componentType="DRVR" version="23.30.0.6">
+        <PCIInfo deviceID="7A70" vendorID="8086" subDeviceID="1691" subVendorID="1A56" />
+        <PCIInfo deviceID="7E40" vendorID="8086" subDeviceID="1671" subVendorID="1A56" />
+        <PCIInfo deviceID="54F0" vendorID="8086" subDeviceID="1691" subVendorID="1A56" />
+        <PCIInfo deviceID="7AF0" vendorID="8086" subDeviceID="1691" subVendorID="1A56" />
+        <PCIInfo deviceID="2725" vendorID="8086" subDeviceID="1674" subVendorID="1A56" />
+        <PCIInfo deviceID="51F0" vendorID="8086" subDeviceID="1672" subVendorID="1A56" />
+        <PCIInfo deviceID="272B" vendorID="8086" subDeviceID="40F0" subVendorID="8086" />
+        <PCIInfo deviceID="7F70" vendorID="8086" subDeviceID="1691" subVendorID="1A56" />
+        <PCIInfo deviceID="51F0" vendorID="8086" subDeviceID="1691" subVendorID="1A56" />
+        <PCIInfo deviceID="7AF0" vendorID="8086" subDeviceID="1671" subVendorID="1A56" />
+        <PCIInfo deviceID="7E40" vendorID="8086" subDeviceID="4090" subVendorID="8086" />
+        <PCIInfo deviceID="272B" vendorID="8086" subDeviceID="1773" subVendorID="1A56" />
+        <PCIInfo deviceID="54F0" vendorID="8086" subDeviceID="1672" subVendorID="1A56" />
+        <PCIInfo deviceID="51F0" vendorID="8086" subDeviceID="4090" subVendorID="8086" />
+        <PCIInfo deviceID="54F0" vendorID="8086" subDeviceID="1671" subVendorID="1A56" />
+        <PCIInfo deviceID="7F70" vendorID="8086" subDeviceID="1671" subVendorID="1A56" />
+        <PCIInfo deviceID="7A70" vendorID="8086" subDeviceID="1692" subVendorID="1A56" />
+        <PCIInfo deviceID="7E40" vendorID="8086" subDeviceID="1692" subVendorID="1A56" />
+        <PCIInfo deviceID="51F1" vendorID="8086" subDeviceID="1672" subVendorID="1A56" />
+        <PCIInfo deviceID="7E40" vendorID="8086" subDeviceID="1672" subVendorID="1A56" />
+        <PCIInfo deviceID="7E40" vendorID="8086" subDeviceID="1691" subVendorID="1A56" />
+        <PCIInfo deviceID="2725" vendorID="8086" subDeviceID="1673" subVendorID="1A56" />
+        <PCIInfo deviceID="54F0" vendorID="8086" subDeviceID="1692" subVendorID="1A56" />
+        <PCIInfo deviceID="7AF0" vendorID="8086" subDeviceID="1672" subVendorID="1A56" />
+        <PCIInfo deviceID="51F0" vendorID="8086" subDeviceID="1692" subVendorID="1A56" />
+        <PCIInfo deviceID="51F0" vendorID="8086" subDeviceID="1671" subVendorID="1A56" />
+        <PCIInfo deviceID="51F1" vendorID="8086" subDeviceID="1692" subVendorID="1A56" />
+        <PCIInfo deviceID="51F1" vendorID="8086" subDeviceID="1671" subVendorID="1A56" />
+        <PCIInfo deviceID="272B" vendorID="8086" subDeviceID="1774" subVendorID="1A56" />
+        <PCIInfo deviceID="7F70" vendorID="8086" subDeviceID="1672" subVendorID="1A56" />
+        <PCIInfo deviceID="51F1" vendorID="8086" subDeviceID="4090" subVendorID="8086" />
+        <PCIInfo deviceID="51F1" vendorID="8086" subDeviceID="1691" subVendorID="1A56" />
+        <PCIInfo deviceID="7A70" vendorID="8086" subDeviceID="1671" subVendorID="1A56" />
+        <PCIInfo deviceID="7AF0" vendorID="8086" subDeviceID="1692" subVendorID="1A56" />
+        <PCIInfo deviceID="7F70" vendorID="8086" subDeviceID="1692" subVendorID="1A56" />
+        <PCIInfo deviceID="7A70" vendorID="8086" subDeviceID="1672" subVendorID="1A56" />
+      </Device>
+      <Device componentID="16048" guid="aa688fdb-d5e4-4654-a07b-cf8a176a8a4d" infType="component" componentType="DRVR" version="23.1030.0.2">
+        <Generic>SWC\VID_8086&amp;PID_PIE&amp;SID_0001</Generic>
+      </Device>
+    </SupportedDCHDevices>
+    <SupportedSystems>
+      <Brand key="53" prefix="XPSNOTEBOOK">
+        <Display lang="en"><![CDATA[XPS Notebook]]></Display>
+        <Model systemID="0C87">
+          <Display lang="en"><![CDATA[XPS 13 9340]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <SupportedOperatingSystems>
+      <OperatingSystem osCode="W21H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOT01" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-bit LTSC2021]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL3" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="WEL16" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+    </SupportedOperatingSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=W37H4">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="2">
+      <Display lang="en"><![CDATA[Urgent]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">7033756d2592dbcc1fd149e99d7f3167</Hash>
+      <Hash algorithm="SHA256">a30182ed399e705b4a6dd805fddaa89e85ff785381b715fde95dd0339ef99dcc</Hash>
+      <Hash algorithm="SHA1">ca6d5aa911e69a30ccc28304723a4e920430b64f</Hash>
+    </Cryptography>
+    <AppliesTo>
+      <DeviceInformation>Killer Wireless Suite</DeviceInformation>
+    </AppliesTo>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10.0" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="0">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>036a6e0c-1394-4055-aac0-2512ab906c25</Device>
+      <Device>1694649d-2213-472a-9b3f-6f94cfd12e66</Device>
+      <Device>66b62fe9-9eb4-4fff-84fc-8820bddb4fa2</Device>
+      <Device>81db6d48-de55-4a7e-8fe9-a0a484d91fca</Device>
+      <Device>8a807a70-87b1-4ff2-8699-62259dff6135</Device>
+      <Device>aa688fdb-d5e4-4654-a07b-cf8a176a8a4d</Device>
+    </DeviceGroup>
+  </SoftwareComponent>
+  <SoftwareComponent schemaVersion="3.0" releaseID="G98DW" releaseDate="August 13, 2024" vendorVersion="35.24.5437" dellVersion="A16" packageType="LWXP" path="FOLDER11736573M/2/Intel-BE200-AX211-Wi-Fi-Controller-Driver-and-Killer_G98DW_WIN_35.24.5437_A16.EXE" packageID="G98DW" dateTime="2024-06-04T04:20:56-05:00" size="278589904" identifier="fb529fc8-119f-4853-9faa-df971c24dbfc" baseBuildNumber="0">
+    <Name>
+      <Display lang="en"><![CDATA[Intel BE200/AX211 Wi-Fi Controller Driver and Killer Intelligence Center Application]]></Display>
+    </Name>
+    <ComponentType value="DRVR">
+      <Display lang="en"><![CDATA[Driver]]></Display>
+    </ComponentType>
+    <Description>
+      <Display lang="en"><![CDATA[This package contains the driver for the Intel BE200 and AX211 wireless cards. Wireless drivers help your operating system to communicate with wireless devices such as wireless cards and network interface controllers. This update addresses the Dell Security Advisories (DSA). A security advisory is a statement when a security vulnerability impacts a product, and a remedy is available for the vulnerability.]]></Display>
+    </Description>
+    <Category value="NI">
+      <Display lang="en"><![CDATA[Network]]></Display>
+    </Category>
+    <SupportedDCHDevices>
+      <Device componentID="16048" guid="1ee050af-88af-4d93-9690-646932420fdf" infType="extension" componentType="DRVR" id="{5AFF9434-8CF0-4FBA-AA68-6669000CB34A}" version="3.1524.510.1" />
+      <Device componentID="16048" guid="4c5f7a2d-9826-466e-9b1a-9bbbe18519fa" infType="component" componentType="DRVR" version="23.1060.0.2">
+        <Generic>SWC\VID_8086&amp;PID_PIE&amp;SID_0001</Generic>
+      </Device>
+      <Device componentID="16048" guid="95257ad2-1c43-4d4f-bbd5-3244a8fdda29" infType="extension" componentType="DRVR" id="{4d3c822d-417d-4b03-b562-cd33f5fda354}" version="23.1040.0.1" />
+      <Device componentID="16048" guid="956b2892-18b5-4449-ad21-cda8e0da5471" infType="base" componentType="DRVR" version="23.60.1.2">
+        <PCIInfo deviceID="54F0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="34F0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="43F0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="A0F0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="7E40" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="43F0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="31DC" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="51F1" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="4DF0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="43F0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="34F0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="7A70" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="A0F0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="43F0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="A370" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="7A70" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="9DF0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="02F0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="2526" vendorID="8086" subDeviceID="1550" subVendorID="1A56" />
+        <PCIInfo deviceID="A0F0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="7A70" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="2723" vendorID="8086" subDeviceID="1653" subVendorID="1A56" />
+        <PCIInfo deviceID="4DF0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="9DF0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="7F70" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="54F0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="51F0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="51F1" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="51F0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="7AF0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="A370" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="7F70" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="34F0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="51F1" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="3DF0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="51F0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="30DC" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="7AF0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="34F0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="02F0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="2526" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="54F0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="51F0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="3DF0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="06F0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="7A70" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="06F0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="4DF0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="06F0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="4DF0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="54F0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="7AF0" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="51F1" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="2526" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="02F0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="06F0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="7AF0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="2723" vendorID="8086" subDeviceID="1654" subVendorID="1A56" />
+        <PCIInfo deviceID="30DC" vendorID="8086" subDeviceID="1551" subVendorID="1A56" />
+        <PCIInfo deviceID="31DC" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="7F70" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="3DF0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="7F70" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="3DF0" vendorID="8086" subDeviceID="1651" subVendorID="1A56" />
+        <PCIInfo deviceID="A0F0" vendorID="8086" subDeviceID="1552" subVendorID="1A56" />
+        <PCIInfo deviceID="02F0" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+        <PCIInfo deviceID="7E40" vendorID="8086" subDeviceID="1652" subVendorID="1A56" />
+      </Device>
+      <Device componentID="16048" guid="be2fa3f3-ba46-4222-9419-4367a021b6ad" infType="component" componentType="DRVR" version="3.1524.510.1">
+        <Generic>SWC\VID_1A56&amp;PID_1000&amp;SID_0001</Generic>
+        <Generic>SWC\VID_1A56&amp;PID_1000&amp;SID_0002</Generic>
+        <Generic>SWC\VID_1A56&amp;PID_1000&amp;SID_0003</Generic>
+        <Generic>SWC\VID_1A56&amp;PID_1000&amp;SID_0004</Generic>
+        <Generic>SWC\VID_1A56&amp;PID_1000&amp;SID_0005</Generic>
+        <Generic>SWC\VID_1A56&amp;PID_1000&amp;SID_0006</Generic>
+        <Generic>SWC\VID_1A56&amp;PID_1001&amp;SID_0001</Generic>
+      </Device>
+      <Device componentID="16048" guid="cb08d79f-f183-4326-a9fc-fc6a319398ea" infType="base" componentType="DRVR" version="23.60.1.2">
+        <PCIInfo deviceID="7A70" vendorID="8086" subDeviceID="1691" subVendorID="1A56" />
+        <PCIInfo deviceID="7E40" vendorID="8086" subDeviceID="1671" subVendorID="1A56" />
+        <PCIInfo deviceID="54F0" vendorID="8086" subDeviceID="1691" subVendorID="1A56" />
+        <PCIInfo deviceID="7AF0" vendorID="8086" subDeviceID="1691" subVendorID="1A56" />
+        <PCIInfo deviceID="2725" vendorID="8086" subDeviceID="1674" subVendorID="1A56" />
+        <PCIInfo deviceID="51F0" vendorID="8086" subDeviceID="1672" subVendorID="1A56" />
+        <PCIInfo deviceID="272B" vendorID="8086" subDeviceID="40F0" subVendorID="8086" />
+        <PCIInfo deviceID="7F70" vendorID="8086" subDeviceID="1691" subVendorID="1A56" />
+        <PCIInfo deviceID="51F0" vendorID="8086" subDeviceID="1691" subVendorID="1A56" />
+        <PCIInfo deviceID="7AF0" vendorID="8086" subDeviceID="1671" subVendorID="1A56" />
+        <PCIInfo deviceID="7E40" vendorID="8086" subDeviceID="4090" subVendorID="8086" />
+        <PCIInfo deviceID="272B" vendorID="8086" subDeviceID="1773" subVendorID="1A56" />
+        <PCIInfo deviceID="54F0" vendorID="8086" subDeviceID="1672" subVendorID="1A56" />
+        <PCIInfo deviceID="51F0" vendorID="8086" subDeviceID="4090" subVendorID="8086" />
+        <PCIInfo deviceID="54F0" vendorID="8086" subDeviceID="1671" subVendorID="1A56" />
+        <PCIInfo deviceID="7F70" vendorID="8086" subDeviceID="1671" subVendorID="1A56" />
+        <PCIInfo deviceID="7A70" vendorID="8086" subDeviceID="1692" subVendorID="1A56" />
+        <PCIInfo deviceID="7E40" vendorID="8086" subDeviceID="1692" subVendorID="1A56" />
+        <PCIInfo deviceID="51F1" vendorID="8086" subDeviceID="1672" subVendorID="1A56" />
+        <PCIInfo deviceID="7E40" vendorID="8086" subDeviceID="1672" subVendorID="1A56" />
+        <PCIInfo deviceID="7E40" vendorID="8086" subDeviceID="1691" subVendorID="1A56" />
+        <PCIInfo deviceID="2725" vendorID="8086" subDeviceID="1673" subVendorID="1A56" />
+        <PCIInfo deviceID="54F0" vendorID="8086" subDeviceID="1692" subVendorID="1A56" />
+        <PCIInfo deviceID="7AF0" vendorID="8086" subDeviceID="1672" subVendorID="1A56" />
+        <PCIInfo deviceID="51F0" vendorID="8086" subDeviceID="1692" subVendorID="1A56" />
+        <PCIInfo deviceID="51F0" vendorID="8086" subDeviceID="1671" subVendorID="1A56" />
+        <PCIInfo deviceID="51F1" vendorID="8086" subDeviceID="1692" subVendorID="1A56" />
+        <PCIInfo deviceID="51F1" vendorID="8086" subDeviceID="1671" subVendorID="1A56" />
+        <PCIInfo deviceID="272B" vendorID="8086" subDeviceID="1774" subVendorID="1A56" />
+        <PCIInfo deviceID="7F70" vendorID="8086" subDeviceID="1672" subVendorID="1A56" />
+        <PCIInfo deviceID="51F1" vendorID="8086" subDeviceID="4090" subVendorID="8086" />
+        <PCIInfo deviceID="51F1" vendorID="8086" subDeviceID="1691" subVendorID="1A56" />
+        <PCIInfo deviceID="7A70" vendorID="8086" subDeviceID="1671" subVendorID="1A56" />
+        <PCIInfo deviceID="7AF0" vendorID="8086" subDeviceID="1692" subVendorID="1A56" />
+        <PCIInfo deviceID="7F70" vendorID="8086" subDeviceID="1692" subVendorID="1A56" />
+        <PCIInfo deviceID="7A70" vendorID="8086" subDeviceID="1672" subVendorID="1A56" />
+      </Device>
+    </SupportedDCHDevices>
+    <SupportedSystems>
+      <Brand key="53" prefix="XPSNOTEBOOK">
+        <Display lang="en"><![CDATA[XPS Notebook]]></Display>
+        <Model systemID="0C87">
+          <Display lang="en"><![CDATA[XPS 13 9340]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <SupportedOperatingSystems>
+      <OperatingSystem osCode="W21H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOT01" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-bit LTSC2021]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL3" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="WEL16" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+    </SupportedOperatingSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=G98DW">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="2">
+      <Display lang="en"><![CDATA[Urgent]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">f6a710a4f64a82397d35555adbee05f5</Hash>
+      <Hash algorithm="SHA256">0bd4e16853047896170edc307f899b59f0e69907be6a81271b59f4b06c79f688</Hash>
+      <Hash algorithm="SHA1">5a55c9d98325645a90961cfd5b6e028788d44b51</Hash>
+    </Cryptography>
+    <AppliesTo>
+      <DeviceInformation>Killer Wireless Suite</DeviceInformation>
+    </AppliesTo>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10.0" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="0">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>1ee050af-88af-4d93-9690-646932420fdf</Device>
+      <Device>4c5f7a2d-9826-466e-9b1a-9bbbe18519fa</Device>
+      <Device>95257ad2-1c43-4d4f-bbd5-3244a8fdda29</Device>
+      <Device>956b2892-18b5-4449-ad21-cda8e0da5471</Device>
+      <Device>be2fa3f3-ba46-4222-9419-4367a021b6ad</Device>
+      <Device>cb08d79f-f183-4326-a9fc-fc6a319398ea</Device>
+    </DeviceGroup>
+  </SoftwareComponent>
+  <SoftwareComponent schemaVersion="3.0" releaseID="7366F" releaseDate="October 17, 2022" vendorVersion="6.3.9600.2330" dellVersion="A21" packageType="LWXP" path="FOLDER08974766M/6/Realtek-USB-Audio-DCH-Driver_7366F_WIN_6.3.9600.2330_A21_05.EXE" packageID="7366F" dateTime="2022-07-25T14:12:44-05:00" size="27678456" identifier="df5dc089-1ebd-4e3a-99f0-0c09b9909e22" baseBuildNumber="0">
+    <Name>
+      <Display lang="en"><![CDATA[Realtek USB Audio DCH Driver]]></Display>
+    </Name>
+    <ComponentType value="DRVR">
+      <Display lang="en"><![CDATA[Driver]]></Display>
+    </ComponentType>
+    <Description>
+      <Display lang="en"><![CDATA[This package contains the DCH driver for the Realtek ALC3263 USB audio codec. Audio driver is the software that helps your operating system to communicate with audio devices such as internal sound cards, speakers, headsets, and microphone.]]></Display>
+    </Description>
+    <Category value="DK">
+      <Display lang="en"><![CDATA[Docks/Stands]]></Display>
+    </Category>
+    <SupportedDCHDevices>
+      <Device componentID="103620" guid="21ec455c-2f0f-4d30-b46b-00cdbfa6a5e2" infType="base" componentType="DRVR" version="6.3.9600.2330">
+        <Generic>USB\VID_0BDA&amp;PID_4001&amp;REV_0001&amp;MI_00</Generic>
+        <Generic>USB\VID_0BDA&amp;PID_4008&amp;REV_0001&amp;MI_00</Generic>
+        <Generic>USB\VID_0BDA&amp;PID_400E&amp;REV_0001&amp;MI_00</Generic>
+        <Generic>USB\VID_0BDA&amp;PID_4014&amp;REV_0001&amp;MI_00</Generic>
+        <Generic>USB\VID_0BDA&amp;PID_4016&amp;REV_0001&amp;MI_00</Generic>
+        <Generic>USB\VID_0BDA&amp;PID_402D&amp;REV_0001&amp;MI_00</Generic>
+        <Generic>USB\VID_0BDA&amp;PID_402E&amp;REV_0001&amp;MI_00</Generic>
+        <Generic>USB\VID_0BDA&amp;PID_4C63&amp;REV_0001&amp;MI_00</Generic>
+      </Device>
+    </SupportedDCHDevices>
+    <SupportedSystems>
+      <Brand key="53" prefix="XPSNOTEBOOK">
+        <Display lang="en"><![CDATA[XPS Notebook]]></Display>
+        <Model systemID="0C87">
+          <Display lang="en"><![CDATA[XPS 13 9340]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <SupportedOperatingSystems>
+      <OperatingSystem osCode="W21H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-bit LTSC2021]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL3" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+    </SupportedOperatingSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=7366F">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="1">
+      <Display lang="en"><![CDATA[Recommended]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">de59946587e36eb2a1c2630c774bb3a5</Hash>
+      <Hash algorithm="SHA256">b7cd218a544bf75bd5e560707acddd7584794d9036c206634c24d44a3f1f4bbb</Hash>
+      <Hash algorithm="SHA1">a477f1998f8102d4131d32992802ce6451af81eb</Hash>
+    </Cryptography>
+    <AppliesTo>
+      <DeviceInformation>Realtek USB Audio</DeviceInformation>
+    </AppliesTo>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="0">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>21ec455c-2f0f-4d30-b46b-00cdbfa6a5e2</Device>
+    </DeviceGroup>
+  </SoftwareComponent>
+  <SoftwareComponent schemaVersion="3.0" releaseID="441PD" releaseDate="February 20, 2024" vendorVersion="10.0.238.1" dellVersion="A01" packageType="LWXP" path="FOLDER11159568M/1/Realtek-Audio-Driver_441PD_WIN_10.0.238.1_A01.EXE" packageID="441PD" dateTime="2023-12-22T06:18:31-06:00" size="266552912" identifier="8f70d8c0-832b-43e3-9363-8568fdcc1002" baseBuildNumber="0">
+    <Name>
+      <Display lang="en"><![CDATA[Realtek Audio Driver]]></Display>
+    </Name>
+    <ComponentType value="DRVR">
+      <Display lang="en"><![CDATA[Driver]]></Display>
+    </ComponentType>
+    <Description>
+      <Display lang="en"><![CDATA[This package contains the Realtek High Definition audio driver. Audio driver is the software that helps your operating system to communicate with audio devices such as internal sound cards, speakers, headsets, and microphones.]]></Display>
+    </Description>
+    <Category value="AU">
+      <Display lang="en"><![CDATA[Audio]]></Display>
+    </Category>
+    <SupportedDCHDevices>
+      <Device componentID="109299" guid="aec7d079-3edc-40e6-8ba5-709c3041a439" infType="base" componentType="DRVR" version="10.0.238.1">
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0A45" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0B49" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0A45" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="098F" subVendorID="1028" />
+        <PCIInfo deviceID="1318" vendorID="025D" subDeviceID="0C87" subVendorID="1028" />
+        <PCIInfo deviceID="1308" vendorID="025D" subDeviceID="0983" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0B8C" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0C10" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0A76" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0B01" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0B12" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0A5B" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0A5D" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0B01" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0AF3" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0AFE" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0A5B" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0B29" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0B49" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0B8C" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0A5B" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0A5E" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0C10" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0A45" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0A3E" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0BDB" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0BDA" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0AFF" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0B00" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0B00" subVendorID="1028" />
+        <PCIInfo deviceID="1308" vendorID="025D" subDeviceID="0990" subVendorID="1028" />
+        <PCIInfo deviceID="1308" vendorID="025D" subDeviceID="0990" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0BDA" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0990" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0B29" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0A32" subVendorID="1028" />
+        <PCIInfo deviceID="1318" vendorID="025D" subDeviceID="0C4F" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0990" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0C11" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0AFE" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="09C6" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0AF3" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0C11" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0A5E" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0B12" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0C10" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0B12" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0BDB" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0B01" subVendorID="1028" />
+        <PCIInfo deviceID="1308" vendorID="025D" subDeviceID="098F" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0A32" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="09C6" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0B11" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0B49" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0A3E" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0C4F" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0B00" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="098F" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0A32" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0B8C" subVendorID="1028" />
+        <PCIInfo deviceID="1308" vendorID="025D" subDeviceID="0A5D" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0C4F" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0C40" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0C11" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0B34" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0BDB" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0A32" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0AFF" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0A5B" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0BDA" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0B11" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0C10" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0B29" subVendorID="1028" />
+        <PCIInfo deviceID="1318" vendorID="025D" subDeviceID="0C11" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0B11" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0A76" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0AFE" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0BDB" subVendorID="1028" />
+        <PCIInfo deviceID="1308" vendorID="025D" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0983" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0B34" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0C4F" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0B01" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0BDB" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0B11" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0C40" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0AFE" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0C4F" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0B12" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0B29" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="09C6" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0A5E" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0C11" subVendorID="1028" />
+        <PCIInfo deviceID="1308" vendorID="025D" subDeviceID="0A5E" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0B14" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0A45" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0A32" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0B00" subVendorID="1028" />
+        <PCIInfo deviceID="1308" vendorID="025D" subDeviceID="0A5D" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0C87" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0A3E" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="098F" subVendorID="1028" />
+        <PCIInfo deviceID="1308" vendorID="025D" subDeviceID="098F" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0C40" subVendorID="1028" />
+        <PCIInfo deviceID="1318" vendorID="025D" subDeviceID="0C4F" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0B00" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0A32" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0A76" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0C4F" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0A45" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0B49" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0B34" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0BDA" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0B34" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0B12" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0BDB" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0C40" subVendorID="1028" />
+        <PCIInfo deviceID="1308" vendorID="025D" subDeviceID="0A3E" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0B14" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0A5B" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0B01" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0A45" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0B29" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0B29" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0B8C" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0AFF" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0A5D" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0BDA" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0BDA" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0C40" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0C4F" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0A76" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0AFF" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0AFE" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0B8C" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0990" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0AFF" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0A76" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0C4F" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0C11" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0B11" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0C40" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0B12" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0983" subVendorID="1028" />
+        <PCIInfo deviceID="1318" vendorID="025D" subDeviceID="0C11" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0983" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0AFF" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0C11" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0AF3" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0A5B" subVendorID="1028" />
+        <PCIInfo deviceID="1308" vendorID="025D" subDeviceID="09C6" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0B14" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0C87" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0B14" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0A76" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0B11" subVendorID="1028" />
+        <PCIInfo deviceID="1308" vendorID="025D" subDeviceID="0A5E" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0B00" subVendorID="1028" />
+        <PCIInfo deviceID="0714" vendorID="025D" subDeviceID="0B8C" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0AFE" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0B01" subVendorID="1028" />
+        <PCIInfo deviceID="1318" vendorID="025D" subDeviceID="0C87" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0C11" subVendorID="1028" />
+        <PCIInfo deviceID="1316" vendorID="025D" subDeviceID="0AF3" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0A5D" subVendorID="1028" />
+      </Device>
+    </SupportedDCHDevices>
+    <SupportedSystems>
+      <Brand key="53" prefix="XPSNOTEBOOK">
+        <Display lang="en"><![CDATA[XPS Notebook]]></Display>
+        <Model systemID="0C87">
+          <Display lang="en"><![CDATA[XPS 13 9340]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <SupportedOperatingSystems>
+      <OperatingSystem osCode="W21H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOT01" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL3" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="WEL16" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+    </SupportedOperatingSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=441PD">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="1">
+      <Display lang="en"><![CDATA[Recommended]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">cf6b9393fcd98696251e5477d8977a59</Hash>
+      <Hash algorithm="SHA256">3d16c6841a439cf9003b38457a6e9803d7699b825f24e04f3178ef14e3ab4677</Hash>
+      <Hash algorithm="SHA1">5f8fdd077e805c7affecffdc9cbdd35c710a9a3b</Hash>
+    </Cryptography>
+    <AppliesTo>
+      <DeviceInformation>Realtek SoundWire Audio</DeviceInformation>
+    </AppliesTo>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="0">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>aec7d079-3edc-40e6-8ba5-709c3041a439</Device>
+    </DeviceGroup>
+  </SoftwareComponent>
+</Manifest>

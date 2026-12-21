@@ -1,0 +1,12 @@
+<Project>
+  <!-- Central package versions: reference packages without Version in .csproj files. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageVersion Include="System.CommandLine" Version="3.0.1" />
+    <PackageVersion Include="System.Management" Version="11.0.1" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+  </ItemGroup>
+</Project>

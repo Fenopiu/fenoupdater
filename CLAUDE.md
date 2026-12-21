@@ -23,4 +23,4 @@
 | `localize` | skill | Adding or changing user-visible strings. |
 | `windows-test-runbook` | skill | Producing the manual test checklist the user runs on the XPS (Win 11) and HP (Win 10). |
 
-Run reviewers on the diff, not on your summary of it. Before declaring a feature done, run `dotnet build` and `dotnet test tests/FenoUpdater.Core.Tests` and report the real output.
+Run reviewers on the diff, not on your summary of it. Before declaring a feature done, run `dotnet build` and `dotnet test --project tests/FenoUpdater.Core.Tests` and report the real output.

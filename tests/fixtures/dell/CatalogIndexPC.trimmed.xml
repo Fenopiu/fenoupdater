@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trimmed from the real Dell CatalogIndexPC.cab (2026.12.18): the XPS 13 9340 (0C87) entry and one Latitude entry. Converted to UTF-8. -->
+<ManifestIndex baseLocation="downloads.dell.com" creationDateTime="2026-12-18T11:39:32-06:00" version="2026.12.18" baseLocationAccessProtocols="HTTPS" schemaVersion="3.0" xmlns="openmanage/cm/dm">
+  <GroupManifest type="MTPDK" id="6981d736-0bd3-40de-98e2-52ec31c543a7" latest="ced5b145-1e05-48b7-be1a-6ec6597b60da" eol="false" BKCCompliance="true" creationDateTime="2026-12-18T12:15:37-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for XPS Notebook XPS 13 9340]]></Display>
+    <SupportedSystems>
+      <Brand key="53" prefix="XPSNOTEBOOK">
+        <Display lang="en"><![CDATA[XPS Notebook]]></Display>
+        <Model systemID="0C87" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[XPS 13 9340]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="ced5b145-1e05-48b7-be1a-6ec6597b60da" releaseID="6Y5WV" creationDateTime="2026-12-18T06:59:26-06:00" version="2026.12.18" path="FOLDER15361626M/1/XPS_Notebook_0C87.cab" size="264819" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">7144e3727150ed44e03f852cd7296658</Hash>
+        <Hash algorithm="SHA1">9c9cc54a0d2d2adb3d37e2eb651c180d8fd2234f</Hash>
+        <Hash algorithm="SHA256">31e99a09e0cd39b82b194eab6c691efc16042a3fd99b80fefcdc93a20e82eaba</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for XPS Notebook XPS 13 9340]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="9203b3d6-c387-49bc-a8e2-3c78a2ab6a35" latest="22b1f66f-9112-4b76-af99-068a65e40559" eol="false" BKCCompliance="true" creationDateTime="2026-12-18T12:14:15-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude Latitude 7440]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0C0B" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[Latitude 7440]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="22b1f66f-9112-4b76-af99-068a65e40559" releaseID="6Y5WV" creationDateTime="2026-12-18T08:07:32-06:00" version="2026.12.18" path="FOLDER15361626M/1/Latitude_0C0B.cab" size="446445" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">97e3ed7eb94d324808c8c594a64ff6b1</Hash>
+        <Hash algorithm="SHA1">e6acd192e57bc7c9b32914befb4ea577782e9a24</Hash>
+        <Hash algorithm="SHA256">9a6f09c57dc544fba3f69f638f3dadc397fc1c9111505ef24e2eaa168d772311</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude Latitude 7440]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+</ManifestIndex>

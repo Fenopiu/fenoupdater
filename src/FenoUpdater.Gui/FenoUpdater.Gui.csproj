@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>FenoUpdater.Gui</RootNamespace>
+    <AssemblyName>FenoUpdater</AssemblyName>
+    <!-- ThemeMode (Fluent theme) is still flagged as experimental by WPF. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../FenoUpdater.Core/FenoUpdater.Core.csproj" />
+    <ProjectReference Include="../FenoUpdater.Windows/FenoUpdater.Windows.csproj" />
+  </ItemGroup>
+
+
+</Project>

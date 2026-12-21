@@ -1,0 +1,83 @@
+using System.Globalization;
+using FenoUpdater.Cli.Resources;
+using FenoUpdater.Core.Models;
+using FenoUpdater.Core.Planning;
+using FenoUpdater.Core.Scanning;
+using FenoUpdater.Core.Sources;
+
+namespace FenoUpdater.Cli.Output;
+
+/// <summary>
+/// Human-readable scan output. Plain text only: no colours or animations, so it reads well in
+/// screen readers and when redirected. Every status is written as words, never as colour.
+/// </summary>
+internal static class TextReport
+{
+    public static void Write(TextWriter output, ScanResult result, bool showAll)
+    {
+        var plan = UpdatePlanner.PlanUpdateAll(result.Devices);
+        var targets = plan.Items.Concat(plan.PendingConfirmation).ToDictionary(i => i.Analysis.Device.InstanceId, i => i.Target, StringComparer.OrdinalIgnoreCase);
+        var s = result.System;
+        output.WriteLine(Format(Strings.Header_System, s.Manufacturer, s.Model, s.OsVersion, s.Architecture));
+        output.WriteLine();
+
+        foreach (var analysis in result.Devices.Where(a => showAll || a.HasUpdates))
+        {
+            WriteDevice(output, analysis, targets.GetValueOrDefault(analysis.Device.InstanceId));
+        }
+
+        output.WriteLine(plan.Items.Count + plan.PendingConfirmation.Count > 0
+            ? Format(Strings.Summary_Updates, plan.Items.Count + plan.PendingConfirmation.Count, result.Devices.Count)
+            : Format(Strings.Summary_None, result.Devices.Count));
+    }
+
+    private static void WriteDevice(TextWriter output, DeviceAnalysis analysis, DriverCandidate? updateAllTarget)
+    {
+        var device = analysis.Device;
+        output.WriteLine($"{CategoryName(device.ClassName)}: {device.Name}");
+
+        var installed = device.InstalledDriver;
+        output.WriteLine("  " + (installed is null
+            ? Strings.Device_NoDriver
+            : Format(Strings.Device_Installed, installed.Version,
+                installed.Date?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? Strings.Device_DateUnknown)));
+        output.WriteLine("  " + DescribeSource(analysis.Detection));
+
+        foreach (var option in analysis.Updates)
+        {
+            var tags = new List<string>();
+            if (option.IsRecommended) tags.Add(Strings.Tag_Recommended);
+            if (option.IsNewest) tags.Add(Strings.Tag_Newest);
+            if (option.IsFromCurrentSource) tags.Add(Strings.Tag_SameSource);
+            else if (!analysis.IsFirmware) tags.Add(Strings.Tag_SourceChange);
+            if (analysis.IsFirmware) tags.Add(Strings.Tag_Firmware);
+            if (ReferenceEquals(option.Candidate, updateAllTarget)) tags.Add(Strings.Tag_UpdateAllTarget);
+            output.WriteLine("  " + Format(Strings.Option_Update, option.Candidate.Version, option.Candidate.Source.DisplayName)
+                + (tags.Count > 0 ? $" [{string.Join("; ", tags)}]" : string.Empty));
+        }
+
+        foreach (var option in analysis.PreviousVersions)
+        {
+            output.WriteLine("  " + Format(Strings.Option_Previous, option.Candidate.Version, option.Candidate.Source.DisplayName));
+        }
+
+        output.WriteLine();
+    }
+
+    private static string DescribeSource(SourceDetection detection) => detection.Confidence switch
+    {
+        SourceConfidence.Certain => Format(Strings.Source_Certain, detection.Source!.DisplayName),
+        SourceConfidence.Probable => Format(Strings.Source_Probable, detection.Source!.DisplayName,
+            string.Join(", ", detection.AlsoMatchedBy.Select(x => x.DisplayName))),
+        _ => Strings.Source_Unknown,
+    };
+
+    /// <summary>Localised friendly name for a Windows device setup class; unknown classes are shown as-is.</summary>
+    private static string CategoryName(string className) =>
+        string.IsNullOrEmpty(className)
+            ? Strings.Class_Other
+            : Strings.ResourceManager.GetString("Class_" + className, CultureInfo.CurrentUICulture) ?? className;
+
+    private static string Format(string format, params object?[] args) =>
+        string.Format(CultureInfo.CurrentCulture, format, args);
+}
