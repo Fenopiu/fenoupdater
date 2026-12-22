@@ -139,4 +139,16 @@
   <data name="Class_Other" xml:space="preserve">
     <value>Altro</value>
   </data>
+  <data name="SourceError_Integrity" xml:space="preserve">
+    <value>Attenzione: il catalogo {0} non ha superato il controllo di sicurezza e non è stato usato, quindi mancano gli aggiornamenti da {0}. Riprova più tardi; se succede di nuovo, segnalalo su GitHub.</value>
+  </data>
+  <data name="SourceError_Network" xml:space="preserve">
+    <value>Attenzione: il server {0} non è raggiungibile, quindi mancano gli aggiornamenti da {0}. Controlla la connessione a Internet e riprova.</value>
+  </data>
+  <data name="SourceError_Timeout" xml:space="preserve">
+    <value>Attenzione: il server {0} non ha risposto in tempo, quindi mancano gli aggiornamenti da {0}. Riprova più tardi.</value>
+  </data>
+  <data name="SourceError_Unexpected" xml:space="preserve">
+    <value>Attenzione: non è stato possibile leggere il catalogo {0}, quindi mancano gli aggiornamenti da {0}. Riprova più tardi; se succede di nuovo, segnalalo su GitHub.</value>
+  </data>
 </root>

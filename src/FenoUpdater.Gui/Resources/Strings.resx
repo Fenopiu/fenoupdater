@@ -32,4 +32,8 @@
   <data name="Main_CancelButton" xml:space="preserve">
     <value>_Cancel</value>
   </data>
+  <data name="Main_ScanResultPartial" xml:space="preserve">
+    <value>{0}. Devices found: {1}. With an installed driver: {2}. Some sources could not be checked, so updates from them are missing: {3}. Try again later.</value>
+    <comment>0 manufacturer and model, 1 device count, 2 devices with a driver, 3 list of source names</comment>
+  </data>
 </root>

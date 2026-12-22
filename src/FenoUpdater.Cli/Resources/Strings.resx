@@ -148,4 +148,20 @@
   <data name="Class_Other" xml:space="preserve">
     <value>Other</value>
   </data>
+  <data name="SourceError_Integrity" xml:space="preserve">
+    <value>Warning: the {0} catalog failed the security check and was not used, so updates from {0} are missing. Try again later; if it happens again, report it on GitHub.</value>
+    <comment>0 source name, e.g. Dell</comment>
+  </data>
+  <data name="SourceError_Network" xml:space="preserve">
+    <value>Warning: the {0} server could not be reached, so updates from {0} are missing. Check the internet connection and try again.</value>
+    <comment>0 source name</comment>
+  </data>
+  <data name="SourceError_Timeout" xml:space="preserve">
+    <value>Warning: the {0} server did not answer in time, so updates from {0} are missing. Try again later.</value>
+    <comment>0 source name</comment>
+  </data>
+  <data name="SourceError_Unexpected" xml:space="preserve">
+    <value>Warning: the {0} catalog could not be read, so updates from {0} are missing. Try again later; if it happens again, report it on GitHub.</value>
+    <comment>0 source name</comment>
+  </data>
 </root>

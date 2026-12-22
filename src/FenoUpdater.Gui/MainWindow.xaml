@@ -36,7 +36,7 @@
 
             <ProgressBar IsIndeterminate="True" Height="4" Margin="0,16,0,0"
                          Visibility="{Binding ScanCommand.IsRunning, Converter={StaticResource VisibleWhenTrue}}"
-                         AutomationProperties.Name="{Binding Status}" />
+                         AutomationProperties.Name="{Binding ProgressName}" />
 
             <!-- Live region: screen readers announce every status change. -->
             <TextBlock Text="{Binding Status}"

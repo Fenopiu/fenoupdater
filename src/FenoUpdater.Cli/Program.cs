@@ -5,9 +5,11 @@ using FenoUpdater.Cli.Output;
 using FenoUpdater.Cli.Resources;
 using FenoUpdater.Core;
 using FenoUpdater.Core.Abstractions;
+using FenoUpdater.Core.Catalogs;
 using FenoUpdater.Core.Planning;
 using FenoUpdater.Core.Scanning;
 using FenoUpdater.Core.Sources;
+using FenoUpdater.Windows;
 using FenoUpdater.Windows.Scanning;
 
 // The language must be set before any localised text (including --help) is built.
@@ -32,8 +34,8 @@ scanCommand.SetAction(async (parseResult, cancellationToken) =>
     }
 
     IDeviceScanner scanner = demo ? new DemoScanner() : new WmiDeviceScanner();
-    // Real providers (Dell, HP, Windows Update) are registered here as they are implemented.
-    IReadOnlyList<IDriverProvider> providers = demo ? DemoProvider.All() : [];
+    using var http = HttpCatalogFetcher.CreateHttpClient();
+    IReadOnlyList<IDriverProvider> providers = demo ? DemoProvider.All() : ProviderFactory.CreateAll(http);
 
     var service = new ScanService(scanner, providers, new UpdatePlanner(new SourceDetector(NoWindowsUpdateHistory.Instance)));
     ScanResult result;
@@ -61,11 +63,16 @@ scanCommand.SetAction(async (parseResult, cancellationToken) =>
     }
     else
     {
+        TextReport.WriteSourceErrors(Console.Error, result);
         TextReport.Write(Console.Out, result, showAll);
     }
 
+    // 2 wins over 4: there is something to install either way. 0 is never returned when a source
+    // could not be checked, so "nothing to do" cannot be a false negative.
     var plan = UpdatePlanner.PlanUpdateAll(result.Devices);
-    return plan.Items.Count + plan.PendingConfirmation.Count > 0 ? ExitCodes.UpdatesAvailable : ExitCodes.Ok;
+    return plan.Items.Count + plan.PendingConfirmation.Count > 0 ? ExitCodes.UpdatesAvailable
+        : result.ProviderErrors.Count > 0 ? ExitCodes.Partial
+        : ExitCodes.Ok;
 });
 
 var root = new RootCommand(Strings.Root_Description) { scanCommand, langOption, noColorOption };

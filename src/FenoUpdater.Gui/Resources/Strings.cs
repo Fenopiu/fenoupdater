@@ -21,6 +21,7 @@ internal static class Strings
     public static string Main_ScanResult => Get(nameof(Main_ScanResult));
     public static string Main_ScanCancelled => Get(nameof(Main_ScanCancelled));
     public static string Main_ScanFailed => Get(nameof(Main_ScanFailed));
+    public static string Main_ScanResultPartial => Get(nameof(Main_ScanResultPartial));
 
     private static string Get(string key) =>
         Manager.GetString(key, CultureInfo.CurrentUICulture)

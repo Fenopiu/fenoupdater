@@ -82,8 +82,14 @@ Coperto da `Xps9570RealDevicesTests`. I driver grafici verranno attribuiti quand
 ## Integrità
 
 - Ogni pacchetto ha uno SHA-256 nel catalogo; la dimensione del download corrisponde a `size` (osservato). Gli hash si confrontano senza distinzione tra maiuscole e minuscole.
-- L'hash del CAB del modello è nell'indice, e il CAB dell'indice contiene una firma Authenticode incorporata (Dell Technologies, catena Sectigo; osservata nei byte grezzi). Catena di fiducia: indice firmato → hash del CAB del modello → hash del pacchetto + firma Authenticode del pacchetto.
+- L'hash del CAB del modello è nell'indice, e il CAB dell'indice contiene una firma Authenticode incorporata. Firmatario verificato il 22/12/2026: `CN=Dell Technologies Inc., OU=DUP Client Creation Service, O=Dell Technologies Inc.`, emesso da DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, con marca temporale Sectigo. Catena di fiducia: indice firmato → hash del CAB del modello → hash del pacchetto + firma Authenticode del pacchetto.
+- Come la applica la scansione (`DellDriverProvider`):
+  1. Scarica l'indice (in cache fino a 12 ore) e lo verifica con `WinVerifyTrust`, controllando la revoca su tutta la catena. L'unico attributo `O=` del firmatario deve essere esattamente `Dell Technologies Inc.`. Altrimenti la fonte Dell fallisce con un errore di integrità e la scansione continua senza.
+  2. Lo estrae con `expand.exe` di sistema; è accettato un solo file XML.
+  3. Scarica il CAB del modello solo se il suo SHA-256 coincide con quello dell'indice (in cache per hash).
+  4. I download usano solo HTTPS sulla porta predefinita verso `downloads.dell.com` / `dl.dell.com`. I reindirizzamenti sono controllati uno per uno e la dimensione è limitata a 50 MB.
 - I file `.sign` separati restituiscono 404. Non vanno usati.
+- `expand.exe <cab> -F:* <cartella>` su un CAB con un solo file dà al file estratto il nome del `.cab`, non quello del contenuto (visto su Windows 11, 23/12/2026). Per questo il provider sceglie l'XML dall'elenco interno del CAB.
 
 ## Installazione (Dell Update Package)
 
@@ -119,7 +125,7 @@ Coperto da `Xps9570RealDevicesTests`. I driver grafici verranno attribuiti quand
 |---|---|
 | `DellCatalogParser.ParseIndex` / `ParseCatalog` (Core) | ✅ testato su fixture reali ridotte |
 | `DellCandidateMapper` (filtro per sistema operativo e modello, confronto degli hardware ID, versione dell'INF) | ✅ testato |
-| Download + cache + estrazione CAB + verifica di hash e firma | ⏳ prossimo passo |
+| Download + cache + estrazione CAB + verifica di hash e firma | ✅ Core testato con simulazioni; `expand.exe` e `WinVerifyTrust` da verificare sull'XPS |
 | Confronto di BIOS/firmware con la versione installata | ⏳ domanda aperta 2 |
 | Installazione dei DUP (processo con privilegi elevati) | ⏳ più avanti |
 

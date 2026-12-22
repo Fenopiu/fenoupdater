@@ -34,6 +34,8 @@ internal static class JsonReport
             system = result.System,
             updatesAvailable = plan.Items.Count + plan.PendingConfirmation.Count,
             needsSourceChangeConfirmation = plan.PendingConfirmation.Count,
+            partial = result.ProviderErrors.Count > 0,
+            sourceErrors = result.ProviderErrors.Select(e => new { source = e.Source.Id, code = e.Reason, detail = e.Detail }),
             devices = result.Devices.Where(a => showAll || a.HasUpdates).Select(a => new
             {
                 instanceId = a.Device.InstanceId,

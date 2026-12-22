@@ -4,6 +4,8 @@
   <PropertyGroup>
     <TargetFramework>net11.0-windows</TargetFramework>
     <RootNamespace>FenoUpdater.Windows</RootNamespace>
+    <!-- Needed by the LibraryImport source generator (P/Invoke marshalling). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <ItemGroup>

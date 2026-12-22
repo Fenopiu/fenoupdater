@@ -31,4 +31,7 @@
   <data name="Main_CancelButton" xml:space="preserve">
     <value>A_nnulla</value>
   </data>
+  <data name="Main_ScanResultPartial" xml:space="preserve">
+    <value>{0}. Dispositivi trovati: {1}. Con un driver installato: {2}. Alcune fonti non sono state controllate, quindi mancano i loro aggiornamenti: {3}. Riprova più tardi.</value>
+  </data>
 </root>
