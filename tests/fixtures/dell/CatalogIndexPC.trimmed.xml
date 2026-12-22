@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Trimmed from the real Dell CatalogIndexPC.cab (2026.12.18): the XPS 13 9340 (0C87) entry and one Latitude entry. Converted to UTF-8. -->
+<!-- Trimmed from the real Dell CatalogIndexPC.cab (2026.12.18): the XPS 13 9340 (0C87), XPS 15 9570 (087C) and one Latitude entry. Converted to UTF-8. -->
 <ManifestIndex baseLocation="downloads.dell.com" creationDateTime="2026-12-18T11:39:32-06:00" version="2026.12.18" baseLocationAccessProtocols="HTTPS" schemaVersion="3.0" xmlns="openmanage/cm/dm">
   <GroupManifest type="MTPDK" id="6981d736-0bd3-40de-98e2-52ec31c543a7" latest="ced5b145-1e05-48b7-be1a-6ec6597b60da" eol="false" BKCCompliance="true" creationDateTime="2026-12-18T12:15:37-06:00">
     <Display lang="en"><![CDATA[ PDK Catalog for XPS Notebook XPS 13 9340]]></Display>
@@ -37,6 +37,25 @@
         <Hash algorithm="SHA256">9a6f09c57dc544fba3f69f638f3dadc397fc1c9111505ef24e2eaa168d772311</Hash>
       </Cryptography>
       <Display lang="en"><![CDATA[ PDK Catalog for Latitude Latitude 7440]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="09d0f7e0-efc5-440b-93bf-bdbe05870ca8" latest="5985e218-0950-4f4d-9168-4ade1c251d01" eol="false" BKCCompliance="false" creationDateTime="2026-12-18T11:53:28-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for XPS Notebook 9570]]></Display>
+    <SupportedSystems>
+      <Brand key="53" prefix="XPSNOTEBOOK">
+        <Display lang="en"><![CDATA[XPS Notebook]]></Display>
+        <Model systemID="087C" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[9570]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="5985e218-0950-4f4d-9168-4ade1c251d01" releaseID="6Y5WV" creationDateTime="2026-12-18T07:05:52-06:00" version="2026.12.18" path="FOLDER15361626M/1/XPS_Notebook_087C.cab" size="114387" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">8d81507541bd433cf48ea290c9b59112</Hash>
+        <Hash algorithm="SHA1">fd1483d5a9fa09eae0981f789f356b551c7b2565</Hash>
+        <Hash algorithm="SHA256">8e80473c4d2d5f6a33053951ed9a1557d9b9c6042ef6b2c52efbceb4f63ebba2</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for XPS Notebook 9570]]></Display>
     </ManifestInformation>
   </GroupManifest>
 </ManifestIndex>

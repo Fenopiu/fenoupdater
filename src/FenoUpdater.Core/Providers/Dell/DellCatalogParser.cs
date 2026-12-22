@@ -90,15 +90,20 @@ public static class DellCatalogParser
             return null; // fail closed: no pinned URL or no valid SHA-256, no candidate
         }
 
-        var inf = c.Element(Ns + "SupportedDCHDevices")?.Elements(Ns + "Device")
-            .Select(d => new DellInf(
-                InfType: (string?)d.Attribute("infType") ?? string.Empty,
-                Version: (string?)d.Attribute("version"),
-                HardwareIds: d.Elements(Ns + "Generic").Select(g => g.Value.Trim())
-                    .Concat(d.Elements(Ns + "PCIInfo").Select(PciHardwareId).OfType<string>())
-                    .Distinct(StringComparer.OrdinalIgnoreCase)
-                    .ToList()))
-            .ToList() ?? [];
+        // DCH packages list one <Device> per INF, each with its own DriverVer. Older (legacy)
+        // packages only have <SupportedDevices>; read those only when there is no DCH list, so
+        // package and INF versions are never mixed (docs/providers/dell.md).
+        var dch = c.Element(Ns + "SupportedDCHDevices");
+        var inf = dch is not null
+            ? dch.Elements(Ns + "Device")
+                .Select(d => new DellInf(
+                    InfType: (string?)d.Attribute("infType") ?? string.Empty,
+                    Version: (string?)d.Attribute("version"),
+                    HardwareIds: HardwareIdsOf(d)))
+                .ToList()
+            : c.Element(Ns + "SupportedDevices")?.Elements(Ns + "Device")
+                .Select(d => new DellInf(DellInf.Legacy, Version: null, HardwareIds: HardwareIdsOf(d)))
+                .ToList() ?? [];
 
         return new DellComponent(
             ReleaseId: (string?)c.Attribute("releaseID") ?? string.Empty,
@@ -119,22 +124,40 @@ public static class DellCatalogParser
             Inf: inf);
     }
 
-    /// <summary>PCIInfo → <c>PCI\VEN_8086&amp;DEV_51F0&amp;SUBSYS_16511A56</c> (SUBSYS = subsystem id + subsystem vendor).</summary>
-    private static string? PciHardwareId(XElement pci)
+    private static List<string> HardwareIdsOf(XElement device) =>
+        device.Elements(Ns + "Generic").Select(g => g.Value.Trim())
+            .Concat(device.Elements(Ns + "PCIInfo").SelectMany(PciInfoHardwareIds))
+            .Where(id => id.Length > 0)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+    /// <summary>
+    /// Dell uses <c>PCIInfo</c> both for PCI devices and for HD Audio codecs, so each entry yields:
+    /// <c>PCI\VEN_v&amp;DEV_d&amp;SUBSYS_{subDevice}{subVendor}</c> and, for codecs,
+    /// <c>HDAUDIO\FUNC_01&amp;VEN_v&amp;DEV_d&amp;SUBSYS_{subVendor}{subDevice}</c> (same for
+    /// <c>INTELAUDIO\</c>; note the reversed SUBSYS order). Matching is exact, so the extra forms
+    /// only match devices on those buses.
+    /// </summary>
+    private static IEnumerable<string> PciInfoHardwareIds(XElement pci)
     {
-        var vendor = (string?)pci.Attribute("vendorID");
-        var device = (string?)pci.Attribute("deviceID");
+        var vendor = ((string?)pci.Attribute("vendorID"))?.Trim().ToUpperInvariant();
+        var device = ((string?)pci.Attribute("deviceID"))?.Trim().ToUpperInvariant();
         if (string.IsNullOrEmpty(vendor) || string.IsNullOrEmpty(device))
         {
-            return null;
+            yield break;
         }
 
-        var subDevice = (string?)pci.Attribute("subDeviceID");
-        var subVendor = (string?)pci.Attribute("subVendorID");
-        var id = $@"PCI\VEN_{vendor}&DEV_{device}";
-        return string.IsNullOrEmpty(subDevice) || string.IsNullOrEmpty(subVendor)
-            ? id.ToUpperInvariant()
-            : $"{id}&SUBSYS_{subDevice}{subVendor}".ToUpperInvariant();
+        var subDevice = ((string?)pci.Attribute("subDeviceID"))?.Trim().ToUpperInvariant();
+        var subVendor = ((string?)pci.Attribute("subVendorID"))?.Trim().ToUpperInvariant();
+        if (string.IsNullOrEmpty(subDevice) || string.IsNullOrEmpty(subVendor))
+        {
+            yield return $@"PCI\VEN_{vendor}&DEV_{device}";
+            yield break;
+        }
+
+        yield return $@"PCI\VEN_{vendor}&DEV_{device}&SUBSYS_{subDevice}{subVendor}";
+        yield return $@"HDAUDIO\FUNC_01&VEN_{vendor}&DEV_{device}&SUBSYS_{subVendor}{subDevice}";
+        yield return $@"INTELAUDIO\FUNC_01&VEN_{vendor}&DEV_{device}&SUBSYS_{subVendor}{subDevice}";
     }
 
     /// <summary>

@@ -42,8 +42,13 @@ public sealed record DellComponent(
 
 public sealed record DellOperatingSystem(string OsCode, string Architecture);
 
-/// <param name="InfType">base, extension, component or app.</param>
-/// <param name="Version">INF DriverVer, comparable with the installed driver version.</param>
+/// <param name="InfType">base, extension, component or app for DCH packages; <see cref="Legacy"/>
+/// for entries read from the older <c>SupportedDevices</c> list.</param>
+/// <param name="Version">INF DriverVer, comparable with the installed driver version. Always null
+/// for legacy entries: there the package <c>vendorVersion</c> is the driver version.</param>
 /// <param name="HardwareIds">From <c>Generic</c> elements and from <c>PCIInfo</c>
-/// (rebuilt as <c>PCI\VEN_v&amp;DEV_d&amp;SUBSYS_ssss vvvv</c>).</param>
-public sealed record DellInf(string InfType, string? Version, IReadOnlyList<string> HardwareIds);
+/// (rebuilt as PCI, HDAUDIO and INTELAUDIO ids).</param>
+public sealed record DellInf(string InfType, string? Version, IReadOnlyList<string> HardwareIds)
+{
+    public const string Legacy = "legacy";
+}

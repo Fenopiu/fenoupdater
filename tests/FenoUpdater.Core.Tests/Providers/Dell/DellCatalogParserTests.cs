@@ -7,10 +7,43 @@ public class DellCatalogParserTests
 {
     internal static string Fixture(string name) => Path.Combine(AppContext.BaseDirectory, "fixtures", "dell", name);
 
-    internal static IReadOnlyList<DellComponent> LoadCatalog()
+    internal static IReadOnlyList<DellComponent> LoadCatalog(string name = "XPS_Notebook_0C87.trimmed.xml")
     {
-        using var stream = File.OpenRead(Fixture("XPS_Notebook_0C87.trimmed.xml"));
+        using var stream = File.OpenRead(Fixture(name));
         return DellCatalogParser.ParseCatalog(stream);
+    }
+
+    internal static IReadOnlyList<DellComponent> LoadXps9570() => LoadCatalog("XPS_Notebook_087C.trimmed.xml");
+
+    [Fact]
+    public void Legacy_supported_devices_are_read_when_there_is_no_dch_list()
+    {
+        var realtek = LoadXps9570().Single(c => c.ReleaseId == "T2GDD");
+
+        var inf = Assert.Single(realtek.Inf);
+        Assert.Equal(DellInf.Legacy, inf.InfType);
+        Assert.Null(inf.Version);
+        Assert.Contains(@"PCI\VEN_10EC&DEV_0298&SUBSYS_087C1028", inf.HardwareIds);
+        // HD Audio codecs: same PCIInfo, reversed SUBSYS order, as Windows reports them.
+        Assert.Contains(@"INTELAUDIO\FUNC_01&VEN_10EC&DEV_0298&SUBSYS_1028087C", inf.HardwareIds);
+        Assert.Contains(@"HDAUDIO\FUNC_01&VEN_10EC&DEV_0298&SUBSYS_1028087C", inf.HardwareIds);
+    }
+
+    [Fact]
+    public void Dch_packages_never_get_legacy_entries()
+    {
+        var killer = LoadXps9570().Single(c => c.ReleaseId == "4FFJF");
+
+        Assert.NotEmpty(killer.Inf);
+        Assert.DoesNotContain(killer.Inf, i => i.InfType == DellInf.Legacy);
+    }
+
+    [Fact]
+    public void Legacy_entry_without_pci_info_has_no_ids()
+    {
+        var usbAudio = LoadXps9570().Single(c => c.ReleaseId == "CCGX7");
+
+        Assert.All(usbAudio.Inf, i => Assert.Empty(i.HardwareIds));
     }
 
     [Fact]
@@ -22,7 +55,8 @@ public class DellCatalogParserTests
         var entry = index.FindBySystemId("0c87");
 
         Assert.Equal("2026.12.18", index.Version);
-        Assert.Equal(2, index.Entries.Count);
+        Assert.Equal(3, index.Entries.Count);
+        Assert.Equal("9570", index.FindBySystemId("087C")?.ModelName); // name alone is not enough to find a model
         Assert.NotNull(entry);
         Assert.Equal("XPS 13 9340", entry.ModelName);
         Assert.Equal(new Uri("https://downloads.dell.com/FOLDER15361626M/1/XPS_Notebook_0C87.cab"), entry.CatalogUri);
