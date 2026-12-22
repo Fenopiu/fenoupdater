@@ -141,7 +141,7 @@ Common options: `--json`, `--yes`, `--allow-source-change`, `--restore-point`, `
 
 ## 8. Privacy, background work, self-update
 
-- **No telemetry.** Network traffic only to official catalogs, GitHub and, through Windows, the certificate revocation servers (CRL/OCSP) of the authorities that signed those catalogs. Hardware inventory is never sent anywhere.
+- **No telemetry.** Network traffic only to official catalogs, GitHub and, through Windows, the certificate revocation servers (CRL/OCSP) of the authorities that signed those catalogs. We send only what is needed to find drivers: the PC model to Dell, the graphics card model and the Windows version to NVIDIA. Never the full hardware list, serial numbers or personal data.
 - Logs in `%LOCALAPPDATA%\FenoUpdater\logs`, no secrets; "Open log folder" button.
 - Settings in `%APPDATA%\FenoUpdater\settings.json`, shared by GUI and CLI.
 - **Scheduled scan:** on first run ask "Check for updates automatically?" → **Weekly (recommended)** / Daily / Monthly / Yearly / Never. Implemented as a per-user Windows Task Scheduler task running `fenoupdater scan --notify` (toast notification). No resident service, no tray icon.

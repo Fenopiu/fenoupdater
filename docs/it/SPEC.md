@@ -141,7 +141,7 @@ Opzioni comuni: `--json`, `--yes`, `--allow-source-change`, `--restore-point`, `
 
 ## 8. Privacy, attività in background, aggiornamento dell'app
 
-- **Nessuna telemetria.** Traffico di rete solo verso i cataloghi ufficiali, GitHub e, tramite Windows, i server di revoca dei certificati (CRL/OCSP) delle autorità che hanno firmato quei cataloghi. L'inventario hardware non viene mai inviato a nessuno.
+- **Nessuna telemetria.** Traffico di rete solo verso i cataloghi ufficiali, GitHub e, tramite Windows, i server di revoca dei certificati (CRL/OCSP) delle autorità che hanno firmato quei cataloghi. Inviamo solo ciò che serve a trovare i driver: il modello del PC a Dell, il modello della scheda video e la versione di Windows a NVIDIA. Mai l'elenco completo dell'hardware, numeri di serie o dati personali.
 - Log in `%LOCALAPPDATA%\FenoUpdater\logs`, senza dati sensibili; tasto "Apri cartella log".
 - Impostazioni in `%APPDATA%\FenoUpdater\settings.json`, condivise da GUI e riga di comando.
 - **Scansione periodica:** al primo avvio si chiede "Vuoi controllare automaticamente gli aggiornamenti?" → **Settimanale (consigliato)** / Giornaliero / Mensile / Annuale / Mai. Realizzata come attività dell'Utilità di pianificazione di Windows, per l'utente corrente, che esegue `fenoupdater scan --notify` (notifica di Windows). Nessun servizio sempre attivo, nessuna icona nell'area di notifica.
