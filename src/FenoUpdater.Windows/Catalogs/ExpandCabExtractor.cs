@@ -33,10 +33,11 @@ public sealed class ExpandCabExtractor : ICabExtractor
                 var files = Directory.GetFiles(destination, "*", SearchOption.AllDirectories);
                 if (files.Length != entries.Count || files.Any(f => File.GetAttributes(f).HasFlag(FileAttributes.ReparsePoint)))
                 {
-                    throw new CatalogIntegrityException($"{Path.GetFileName(cab)} did not extract as listed.");
+                    throw new InvalidDataException(
+                        $"{Path.GetFileName(cab)} did not extract as listed: expected [{string.Join(", ", entries.Select(e => e.Name))}], got [{string.Join(", ", files.Select(Path.GetFileName))}].");
                 }
 
-                return new ExtractedCab(destination, files);
+                return new ExtractedCab(destination, entries, files);
             }
             catch
             {

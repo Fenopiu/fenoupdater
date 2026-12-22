@@ -80,13 +80,17 @@ public sealed class DellDriverProvider(
         var extracted = await cabExtractor.ExtractAsync(cabPath, workDirectory, MaxExtractedBytes, cancellationToken).ConfigureAwait(false);
         try
         {
-            var xml = extracted.Files.Where(f => f.EndsWith(".xml", StringComparison.OrdinalIgnoreCase)).ToList();
-            if (xml.Count != 1)
+            // Decide on the cabinet's own table, not on the names expand.exe wrote: for a single-file
+            // cabinet, expand.exe (Windows 11, -F:*) names the output after the .cab itself, e.g.
+            // "<key>-latest.cab" instead of "CatalogIndexPC.xml". A Dell catalog CAB holds one XML file.
+            if (extracted.Entries.Count != 1 || !extracted.Entries[0].Name.EndsWith(".xml", StringComparison.OrdinalIgnoreCase)
+                || extracted.Files.Count != 1)
             {
-                throw new CatalogIntegrityException($"Expected exactly one XML file in {Path.GetFileName(cabPath)}, found {xml.Count}.");
+                throw new InvalidDataException(
+                    $"Expected one XML file in {Path.GetFileName(cabPath)}; the cabinet lists [{string.Join(", ", extracted.Entries.Select(e => e.Name))}] and extracted [{string.Join(", ", extracted.Files.Select(Path.GetFileName))}].");
             }
 
-            var stream = File.OpenRead(xml[0]);
+            var stream = File.OpenRead(extracted.Files[0]);
             await using (stream.ConfigureAwait(false))
             {
                 return parse(stream);

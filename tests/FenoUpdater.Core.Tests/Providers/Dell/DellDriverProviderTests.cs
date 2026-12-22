@@ -101,7 +101,7 @@ public sealed class DellDriverProviderTests : IDisposable
     public async Task Cab_with_several_xml_files_is_refused()
     {
         var provider = new DellDriverProvider(_fetcher, new CopyExtractor(extraXml: true), _verifier, _work);
-        await Assert.ThrowsAsync<CatalogIntegrityException>(() =>
+        await Assert.ThrowsAsync<InvalidDataException>(() =>
             provider.GetCandidatesAsync(Xps9570, [Killer], TestContext.Current.CancellationToken));
         Assert.Empty(Directory.GetDirectories(_work)); // extraction folder removed on failure too
     }
@@ -129,17 +129,20 @@ public sealed class DellDriverProviderTests : IDisposable
         public Task<ExtractedCab> ExtractAsync(string cabPath, string workDirectory, long maxTotalBytes, CancellationToken cancellationToken)
         {
             var folder = Directory.CreateDirectory(Path.Combine(workDirectory, Guid.NewGuid().ToString("N"))).FullName;
-            var target = Path.Combine(folder, Path.GetFileName(cabPath));
+            // Written under a name without .xml, as expand.exe did on the XPS: only the CAB table counts.
+            var target = Path.Combine(folder, Path.GetFileNameWithoutExtension(cabPath) + ".out");
             File.Copy(cabPath, target);
+            List<CabDirectory.Entry> entries = [new(Path.GetFileName(cabPath), new FileInfo(cabPath).Length)];
             List<string> files = [target];
             if (extraXml)
             {
                 var extra = Path.Combine(folder, "other.xml");
                 File.Copy(cabPath, extra);
+                entries.Add(new("other.xml", 1));
                 files.Add(extra);
             }
 
-            return Task.FromResult(new ExtractedCab(folder, files));
+            return Task.FromResult(new ExtractedCab(folder, entries, files));
         }
     }
 

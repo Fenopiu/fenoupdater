@@ -89,6 +89,7 @@ Covered by `Xps9570RealDevicesTests`. The graphics drivers will be attributed on
   3. Download the per-model CAB only if its SHA-256 equals the one in the index (cached by hash).
   4. Downloads use HTTPS on the default port to `downloads.dell.com` / `dl.dell.com` only. Redirects are checked hop by hop and size is capped at 50 MB.
 - The detached `.sign` files return 404. Do not depend on them.
+- `expand.exe <cab> -F:* <dir>` on a single-file cabinet names the output after the `.cab` file, not after the entry (seen on Windows 11, 2026-12-23). The provider therefore picks the XML from the cabinet's own file table.
 
 ## Installation (Dell Update Packages)
 

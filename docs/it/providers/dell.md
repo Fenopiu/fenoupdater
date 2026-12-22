@@ -89,6 +89,7 @@ Coperto da `Xps9570RealDevicesTests`. I driver grafici verranno attribuiti quand
   3. Scarica il CAB del modello solo se il suo SHA-256 coincide con quello dell'indice (in cache per hash).
   4. I download usano solo HTTPS sulla porta predefinita verso `downloads.dell.com` / `dl.dell.com`. I reindirizzamenti sono controllati uno per uno e la dimensione è limitata a 50 MB.
 - I file `.sign` separati restituiscono 404. Non vanno usati.
+- `expand.exe <cab> -F:* <cartella>` su un CAB con un solo file dà al file estratto il nome del `.cab`, non quello del contenuto (visto su Windows 11, 23/12/2026). Per questo il provider sceglie l'XML dall'elenco interno del CAB.
 
 ## Installazione (Dell Update Package)
 

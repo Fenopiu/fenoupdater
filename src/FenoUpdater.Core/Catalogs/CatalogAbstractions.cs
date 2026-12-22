@@ -21,7 +21,9 @@ public interface ICatalogFetcher
 }
 
 /// <param name="Folder">New folder that holds only this extraction; the caller deletes it.</param>
-public sealed record ExtractedCab(string Folder, IReadOnlyList<string> Files);
+/// <param name="Entries">The cabinet's own file table (names already checked as safe).</param>
+/// <param name="Files">What was actually written to <paramref name="Folder"/>.</param>
+public sealed record ExtractedCab(string Folder, IReadOnlyList<CabDirectory.Entry> Entries, IReadOnlyList<string> Files);
 
 /// <summary>Extracts a cabinet (.cab) file. Implemented with the Windows expand.exe.</summary>
 public interface ICabExtractor
