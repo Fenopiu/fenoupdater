@@ -151,4 +151,10 @@
   <data name="SourceError_Unexpected" xml:space="preserve">
     <value>Attenzione: non è stato possibile leggere il catalogo {0}, quindi mancano gli aggiornamenti da {0}. Riprova più tardi; se succede di nuovo, segnalalo su GitHub.</value>
   </data>
+  <data name="Tag_InfoOnly" xml:space="preserve">
+    <value>non installabile da Feno Updater: scaricalo dal sito di {0}</value>
+  </data>
+  <data name="Option_Details" xml:space="preserve">
+    <value>Pagina del produttore: {0}</value>
+  </data>
 </root>

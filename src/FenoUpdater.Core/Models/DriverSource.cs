@@ -23,6 +23,7 @@ public sealed record DriverSource(string Id, SourceKind Kind, string DisplayName
     public static readonly DriverSource Hp = new("hp", SourceKind.PcMaker, "HP");
     public static readonly DriverSource WindowsUpdate = new("wu", SourceKind.WindowsUpdate, "Windows Update");
     public static readonly DriverSource Intel = new("intel", SourceKind.ComponentMaker, "Intel");
+    public static readonly DriverSource Nvidia = new("nvidia", SourceKind.ComponentMaker, "NVIDIA");
 
     /// <summary>Lower value = higher priority (see SPEC §3.2).</summary>
     public int Priority => (int)Kind;

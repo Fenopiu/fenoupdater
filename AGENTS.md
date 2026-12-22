@@ -111,5 +111,5 @@ CI (`.github/workflows/ci.yml`) builds and runs both test projects on `windows-l
 - New provider → follow the `add-driver-provider` skill.
 - Keep CLI and GUI behaviour identical: both call the same Core services (`ScanService`, `UpdatePlanner`); no business logic in view models or command handlers.
 - GUI strings: the strongly typed resource generator does not run in WPF's markup-compile pass, so `src/FenoUpdater.Gui/Resources/Strings.cs` is hand-written: add a property for every new key. CLI uses the generated class.
-- Fail closed: a candidate without a valid SHA-256 cannot be constructed (except Windows Update); `UpdatePlan.Items` only ever contains installable items, source changes wait in `PendingConfirmation`.
+- Fail closed: a candidate without a valid SHA-256 cannot be constructed (except Windows Update and *informational* candidates, which can have neither a hash nor a download URL and are never planned or installed); `UpdatePlan.Items` only ever contains installable items, source changes wait in `PendingConfirmation`.
 - Conventional Commits (`feat:`, `fix:`, `docs:` …). Small PRs.

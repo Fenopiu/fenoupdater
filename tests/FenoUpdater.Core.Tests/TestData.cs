@@ -36,6 +36,24 @@ internal static class TestData
             firmware,
             RequiresReboot: false);
 
+    /// <summary>A version a component maker only publishes on its website (no hash, not installable).</summary>
+    public static DriverCandidate InfoCandidate(DriverSource source, string version, string deviceId = WifiId) =>
+        new(
+            deviceId,
+            source,
+            DriverVersion.Parse(version),
+            new DateOnly(2026, 1, 1),
+            $"{source.Id}-{version}",
+            $"{source.DisplayName} driver {version}",
+            DownloadUri: null,
+            Sha256: null,
+            SizeBytes: null,
+            @"PCI\VEN_8086&DEV_51F0",
+            IsFirmware: false,
+            RequiresReboot: false,
+            InfoUri: new Uri($"https://example.invalid/{source.Id}/{version}.html"),
+            IsInformational: true);
+
     public sealed class FakeWindowsUpdateHistory(params string[] installedVersions) : IWindowsUpdateHistory
     {
         public bool WasInstalledByWindowsUpdate(Device device, DriverVersion version) =>

@@ -18,7 +18,7 @@
 
   <!-- Real, trimmed vendor catalogs (see tests/fixtures/README.md). -->
   <ItemGroup>
-    <None Include="../fixtures/**/*.xml" LinkBase="fixtures" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../fixtures/**/*.xml;../fixtures/**/*.json" LinkBase="fixtures" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

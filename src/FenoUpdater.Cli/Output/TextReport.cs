@@ -61,23 +61,57 @@ internal static class TextReport
 
         foreach (var option in analysis.Updates)
         {
-            var tags = new List<string>();
-            if (option.IsRecommended) tags.Add(Strings.Tag_Recommended);
-            if (option.IsNewest) tags.Add(Strings.Tag_Newest);
-            if (option.IsFromCurrentSource) tags.Add(Strings.Tag_SameSource);
-            else if (!analysis.IsFirmware) tags.Add(Strings.Tag_SourceChange);
-            if (analysis.IsFirmware) tags.Add(Strings.Tag_Firmware);
-            if (ReferenceEquals(option.Candidate, updateAllTarget)) tags.Add(Strings.Tag_UpdateAllTarget);
             output.WriteLine("  " + Format(Strings.Option_Update, option.Candidate.Version, option.Candidate.Source.DisplayName)
-                + (tags.Count > 0 ? $" [{string.Join("; ", tags)}]" : string.Empty));
+                + TagList(UpdateTags(option, analysis, updateAllTarget)));
+            WriteDetails(output, option.Candidate);
         }
 
         foreach (var option in analysis.PreviousVersions)
         {
-            output.WriteLine("  " + Format(Strings.Option_Previous, option.Candidate.Version, option.Candidate.Source.DisplayName));
+            var tags = option.Candidate.IsInformational ? [InfoOnlyTag(option.Candidate)] : new List<string>();
+            output.WriteLine("  " + Format(Strings.Option_Previous, option.Candidate.Version, option.Candidate.Source.DisplayName)
+                + TagList(tags));
+            WriteDetails(output, option.Candidate);
         }
 
         output.WriteLine();
+    }
+
+    /// <summary>
+    /// Informational versions get only "newest" and the not-installable tag: never "recommended",
+    /// "same source" or "Update all" wording, which would suggest Feno Updater installs them.
+    /// </summary>
+    private static List<string> UpdateTags(VersionOption option, DeviceAnalysis analysis, DriverCandidate? updateAllTarget)
+    {
+        var candidate = option.Candidate;
+        var tags = new List<string>();
+        if (candidate.IsInformational)
+        {
+            if (option.IsNewest) tags.Add(Strings.Tag_Newest);
+            tags.Add(InfoOnlyTag(candidate));
+            return tags;
+        }
+
+        if (option.IsRecommended) tags.Add(Strings.Tag_Recommended);
+        if (option.IsNewest) tags.Add(Strings.Tag_Newest);
+        if (option.IsFromCurrentSource) tags.Add(Strings.Tag_SameSource);
+        else if (!analysis.IsFirmware) tags.Add(Strings.Tag_SourceChange);
+        if (analysis.IsFirmware) tags.Add(Strings.Tag_Firmware);
+        if (ReferenceEquals(candidate, updateAllTarget)) tags.Add(Strings.Tag_UpdateAllTarget);
+        return tags;
+    }
+
+    private static string InfoOnlyTag(DriverCandidate candidate) => Format(Strings.Tag_InfoOnly, candidate.Source.DisplayName);
+
+    private static string TagList(List<string> tags) => tags.Count > 0 ? $" [{string.Join("; ", tags)}]" : string.Empty;
+
+    /// <summary>Informational versions get the vendor page on its own line, so it can be copied.</summary>
+    private static void WriteDetails(TextWriter output, DriverCandidate candidate)
+    {
+        if (candidate.IsInformational && candidate.InfoUri is { } page)
+        {
+            output.WriteLine("    " + Format(Strings.Option_Details, page.AbsoluteUri));
+        }
     }
 
     private static string DescribeSource(SourceDetection detection) => detection.Confidence switch

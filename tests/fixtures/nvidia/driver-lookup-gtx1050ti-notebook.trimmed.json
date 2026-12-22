@@ -1,0 +1,465 @@
+{
+ "Success": "5",
+ "IDS": [
+  {
+   "downloadInfo": {
+    "Success": "1",
+    "ID": "280035",
+    "DownloadTypeID": "1",
+    "DownloadStatusID": "3",
+    "Name": "GeForce%20Security%20Update%20Driver",
+    "NameLocalized": "GeForce%20Security%20Update%20Driver",
+    "ShortDescription": "GeForce%20Security%20Update%20Driver",
+    "DeviceToProductFamilyName": "",
+    "Release": "580",
+    "Version": "582.78",
+    "DisplayVersion": "",
+    "GFE_DisplayVersion": "11.0.5.420",
+    "CDKitUSBEmitterDriverVersion": "",
+    "CDKitGPUDriverVersion": "",
+    "IsBeta": "0",
+    "IsWHQL": "1",
+    "IsRecommended": "0",
+    "IsFeaturePreview": "0",
+    "IsNewest": "0",
+    "IsDC": "1",
+    "IsCRD": "0",
+    "HasNetInst": "0",
+    "CudaToolkitVersion": "",
+    "IsArchive": "0",
+    "IsActive": "1",
+    "IsEmailRequired": "0",
+    "ReleaseDateTime": "Wed Sep 30, 2026",
+    "DetailsURL": "https://www.nvidia.com/en-us/drivers/details/280035/",
+    "DownloadURL": "https://us.download.nvidia.com/Windows/582.78/582.78-notebook-win10-win11-64bit-international-dch-whql.exe",
+    "EMAN_REVRES_BD": "60-lqssm-lswfg-b2wsu-drp",
+    "EMITR_BD": "memCache:1%20rTime:1%20sTime:0",
+    "DownloadURLFileSize": "912.74 MB",
+    "BannerURL": "",
+    "BannerURLGfe": "",
+    "ReleaseNotes": "",
+    "OtherNotes": "",
+    "InstallationNotes": "",
+    "Overview": "",
+    "LanguageName": "English%20(US)",
+    "OSName": "Windows%2011",
+    "OsCode": "10.0",
+    "OSList": [
+     {
+      "OSName": "Windows%2010%2064-bit",
+      "OsCode": "10.0"
+     },
+     {
+      "OSName": "Windows%2011",
+      "OsCode": "10.0"
+     }
+    ],
+    "Is64Bit": "1",
+    "Messaging": "",
+    "series": [
+     {
+      "seriesname": "GeForce%20MX300%20Series%20(Notebooks)",
+      "products": [
+       {
+        "productName": "GeForce%20MX350"
+       },
+       {
+        "productName": "GeForce%20MX330"
+       }
+      ]
+     },
+     {
+      "seriesname": "GeForce%20MX200%20Series%20(Notebooks)",
+      "products": [
+       {
+        "productName": "GeForce%20MX250"
+       },
+       {
+        "productName": "GeForce%20MX230"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "downloadInfo": {
+    "Success": "1",
+    "ID": "272769",
+    "DownloadTypeID": "1",
+    "DownloadStatusID": "3",
+    "Name": "GeForce%20Security%20Update%20Driver",
+    "NameLocalized": "GeForce%20Security%20Update%20Driver",
+    "ShortDescription": "GeForce%20Security%20Update%20Driver",
+    "DeviceToProductFamilyName": "",
+    "Release": "580",
+    "Version": "582.66",
+    "DisplayVersion": "",
+    "GFE_DisplayVersion": "11.0.5.420",
+    "CDKitUSBEmitterDriverVersion": "",
+    "CDKitGPUDriverVersion": "",
+    "IsBeta": "0",
+    "IsWHQL": "1",
+    "IsRecommended": "0",
+    "IsFeaturePreview": "0",
+    "IsNewest": "0",
+    "IsDC": "1",
+    "IsCRD": "0",
+    "HasNetInst": "0",
+    "CudaToolkitVersion": "",
+    "IsArchive": "0",
+    "IsActive": "1",
+    "IsEmailRequired": "0",
+    "ReleaseDateTime": "Tue Jun 16, 2026",
+    "DetailsURL": "https://www.nvidia.com/en-us/drivers/details/272769/",
+    "DownloadURL": "https://us.download.nvidia.com/Windows/582.66/582.66-notebook-win10-win11-64bit-international-dch-whql.exe",
+    "EMAN_REVRES_BD": "71-lqssm-lswfg-b2wsu-drp",
+    "EMITR_BD": "memCache:1%20rTime:2%20sTime:1",
+    "DownloadURLFileSize": "912.11 MB",
+    "BannerURL": "",
+    "BannerURLGfe": "",
+    "ReleaseNotes": "",
+    "OtherNotes": "",
+    "InstallationNotes": "",
+    "Overview": "",
+    "LanguageName": "English%20(US)",
+    "OSName": "Windows%2011",
+    "OsCode": "10.0",
+    "OSList": [
+     {
+      "OSName": "Windows%2010%2064-bit",
+      "OsCode": "10.0"
+     },
+     {
+      "OSName": "Windows%2011",
+      "OsCode": "10.0"
+     }
+    ],
+    "Is64Bit": "1",
+    "Messaging": "",
+    "series": [
+     {
+      "seriesname": "GeForce%20MX300%20Series%20(Notebooks)",
+      "products": [
+       {
+        "productName": "GeForce%20MX350"
+       },
+       {
+        "productName": "GeForce%20MX330"
+       }
+      ]
+     },
+     {
+      "seriesname": "GeForce%20MX200%20Series%20(Notebooks)",
+      "products": [
+       {
+        "productName": "GeForce%20MX250"
+       },
+       {
+        "productName": "GeForce%20MX230"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "downloadInfo": {
+    "Success": "1",
+    "ID": "271217",
+    "DownloadTypeID": "1",
+    "DownloadStatusID": "3",
+    "Name": "GeForce%20Security%20Update%20Driver",
+    "NameLocalized": "GeForce%20Security%20Update%20Driver",
+    "ShortDescription": "GeForce%20Security%20Update%20Driver",
+    "DeviceToProductFamilyName": "",
+    "Release": "580",
+    "Version": "582.53",
+    "DisplayVersion": "",
+    "GFE_DisplayVersion": "11.0.5.420",
+    "CDKitUSBEmitterDriverVersion": "",
+    "CDKitGPUDriverVersion": "",
+    "IsBeta": "0",
+    "IsWHQL": "1",
+    "IsRecommended": "0",
+    "IsFeaturePreview": "0",
+    "IsNewest": "0",
+    "IsDC": "1",
+    "IsCRD": "0",
+    "HasNetInst": "0",
+    "CudaToolkitVersion": "",
+    "IsArchive": "0",
+    "IsActive": "1",
+    "IsEmailRequired": "0",
+    "ReleaseDateTime": "Tue May 19, 2026",
+    "DetailsURL": "https://www.nvidia.com/en-us/drivers/details/271217/",
+    "DownloadURL": "https://us.download.nvidia.com/Windows/582.53/582.53-notebook-win10-win11-64bit-international-dch-whql.exe",
+    "EMAN_REVRES_BD": "61-lqssm-lswfg-a2wsu-drp",
+    "EMITR_BD": "memCache:1%20rTime:3%20sTime:0",
+    "DownloadURLFileSize": "912.18 MB",
+    "BannerURL": "",
+    "BannerURLGfe": "",
+    "ReleaseNotes": "",
+    "OtherNotes": "",
+    "InstallationNotes": "",
+    "Overview": "",
+    "LanguageName": "English%20(US)",
+    "OSName": "Windows%2011",
+    "OsCode": "10.0",
+    "OSList": [
+     {
+      "OSName": "Windows%2010%2064-bit",
+      "OsCode": "10.0"
+     },
+     {
+      "OSName": "Windows%2011",
+      "OsCode": "10.0"
+     }
+    ],
+    "Is64Bit": "1",
+    "Messaging": "",
+    "series": [
+     {
+      "seriesname": "GeForce%20MX300%20Series%20(Notebooks)",
+      "products": [
+       {
+        "productName": "GeForce%20MX350"
+       },
+       {
+        "productName": "GeForce%20MX330"
+       }
+      ]
+     },
+     {
+      "seriesname": "GeForce%20MX200%20Series%20(Notebooks)",
+      "products": [
+       {
+        "productName": "GeForce%20MX250"
+       },
+       {
+        "productName": "GeForce%20MX230"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "downloadInfo": {
+    "Success": "1",
+    "ID": "263266",
+    "DownloadTypeID": "1",
+    "DownloadStatusID": "3",
+    "Name": "GeForce%20Security%20Update%20Driver",
+    "NameLocalized": "GeForce%20Security%20Update%20Driver",
+    "ShortDescription": "GeForce%20Security%20Update%20Driver",
+    "DeviceToProductFamilyName": "",
+    "Release": "580",
+    "Version": "582.28",
+    "DisplayVersion": "",
+    "GFE_DisplayVersion": "11.0.5.420",
+    "CDKitUSBEmitterDriverVersion": "",
+    "CDKitGPUDriverVersion": "",
+    "IsBeta": "0",
+    "IsWHQL": "1",
+    "IsRecommended": "0",
+    "IsFeaturePreview": "0",
+    "IsNewest": "0",
+    "IsDC": "1",
+    "IsCRD": "0",
+    "HasNetInst": "0",
+    "CudaToolkitVersion": "",
+    "IsArchive": "0",
+    "IsActive": "1",
+    "IsEmailRequired": "0",
+    "ReleaseDateTime": "Wed Jan 28, 2026",
+    "DetailsURL": "https://www.nvidia.com/en-us/drivers/details/263266/",
+    "DownloadURL": "https://us.download.nvidia.com/Windows/582.28/582.28-notebook-win10-win11-64bit-international-dch-whql.exe",
+    "EMAN_REVRES_BD": "50-lqssm-lswfg-a2wsu-drp",
+    "EMITR_BD": "memCache:1%20rTime:4%20sTime:0",
+    "DownloadURLFileSize": "896.76 MB",
+    "BannerURL": "",
+    "BannerURLGfe": "",
+    "ReleaseNotes": "",
+    "OtherNotes": "",
+    "InstallationNotes": "",
+    "Overview": "",
+    "LanguageName": "English%20(US)",
+    "OSName": "Windows%2011",
+    "OsCode": "10.0",
+    "OSList": [
+     {
+      "OSName": "Windows%2010%2064-bit",
+      "OsCode": "10.0"
+     },
+     {
+      "OSName": "Windows%2011",
+      "OsCode": "10.0"
+     }
+    ],
+    "Is64Bit": "1",
+    "Messaging": "",
+    "series": [
+     {
+      "seriesname": "GeForce%20MX300%20Series%20(Notebooks)",
+      "products": [
+       {
+        "productName": "GeForce%20MX350"
+       },
+       {
+        "productName": "GeForce%20MX330"
+       }
+      ]
+     },
+     {
+      "seriesname": "GeForce%20MX200%20Series%20(Notebooks)",
+      "products": [
+       {
+        "productName": "GeForce%20MX250"
+       },
+       {
+        "productName": "GeForce%20MX230"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "downloadInfo": {
+    "Success": "1",
+    "ID": "257497",
+    "DownloadTypeID": "1",
+    "DownloadStatusID": "3",
+    "Name": "GeForce%20Game%20Ready%20Driver",
+    "NameLocalized": "GeForce%20Game%20Ready%20Driver",
+    "ShortDescription": "GeForce%20Game%20Ready%20Driver",
+    "DeviceToProductFamilyName": "",
+    "Release": "580",
+    "Version": "581.80",
+    "DisplayVersion": "",
+    "GFE_DisplayVersion": "11.0.5.266",
+    "CDKitUSBEmitterDriverVersion": "",
+    "CDKitGPUDriverVersion": "",
+    "IsBeta": "0",
+    "IsWHQL": "1",
+    "IsRecommended": "0",
+    "IsFeaturePreview": "0",
+    "IsNewest": "0",
+    "IsDC": "1",
+    "IsCRD": "0",
+    "HasNetInst": "0",
+    "CudaToolkitVersion": "",
+    "IsArchive": "0",
+    "IsActive": "1",
+    "IsEmailRequired": "0",
+    "ReleaseDateTime": "Tue Nov 04, 2025",
+    "DetailsURL": "https://www.nvidia.com/en-us/drivers/details/257497/",
+    "DownloadURL": "https://us.download.nvidia.com/Windows/581.80/581.80-notebook-win10-win11-64bit-international-dch-whql.exe",
+    "EMAN_REVRES_BD": "81-lqssm-lswfg-a2wsu-drp",
+    "EMITR_BD": "memCache:1%20rTime:2%20sTime:0",
+    "DownloadURLFileSize": "896.54 MB",
+    "BannerURL": "",
+    "BannerURLGfe": "",
+    "ReleaseNotes": "",
+    "OtherNotes": "",
+    "InstallationNotes": "",
+    "Overview": "",
+    "LanguageName": "English%20(US)",
+    "OSName": "Windows%2011",
+    "OsCode": "10.0",
+    "OSList": [
+     {
+      "OSName": "Windows%2010%2064-bit",
+      "OsCode": "10.0"
+     },
+     {
+      "OSName": "Windows%2011",
+      "OsCode": "10.0"
+     }
+    ],
+    "Is64Bit": "1",
+    "Messaging": "",
+    "series": [
+     {
+      "seriesname": "GeForce%20RTX%2050%20Series%20(Notebooks)",
+      "products": [
+       {
+        "productName": "NVIDIA%20GeForce%20RTX%205090%20Laptop%20GPU"
+       },
+       {
+        "productName": "NVIDIA%20GeForce%20RTX%205080%20Laptop%20GPU"
+       },
+       {
+        "productName": "NVIDIA%20GeForce%20RTX%205070%20Ti%20Laptop%20GPU"
+       },
+       {
+        "productName": "NVIDIA%20GeForce%20RTX%205070%20Laptop%20GPU"
+       },
+       {
+        "productName": "NVIDIA%20GeForce%20RTX%205060%20Laptop%20GPU"
+       },
+       {
+        "productName": "NVIDIA%20GeForce%20RTX%205050%20Laptop%20GPU"
+       }
+      ]
+     },
+     {
+      "seriesname": "GeForce%20RTX%2040%20Series%20(Notebooks)",
+      "products": [
+       {
+        "productName": "GeForce%20RTX%204090%20Laptop%20GPU"
+       },
+       {
+        "productName": "GeForce%20RTX%204080%20Laptop%20GPU"
+       },
+       {
+        "productName": "GeForce%20RTX%204070%20Laptop%20GPU"
+       },
+       {
+        "productName": "GeForce%20RTX%204060%20Laptop%20GPU"
+       },
+       {
+        "productName": "GeForce%20RTX%204050%20Laptop%20GPU"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "spcall": "EXEC NDL_usp_Download_select_by_matrix_values null,836,102,null,135,null,0, null,1033,-1,null,0,null,null,null,null,0,null,null,0,null,100,0,0,0,null,null,null,null,null,null,null,null,null,null,null,null,null,1,0",
+ "Request": [
+  {
+   "downloadID": "null",
+   "pfid": "836",
+   "psid": "102",
+   "deviceID": "null",
+   "osID": "135",
+   "osCode": "null",
+   "is64bit": "0",
+   "languageID": "null",
+   "languageCode": "1033",
+   "dltype": "-1",
+   "isArchive": "null",
+   "beta": "0",
+   "includebeta": "null",
+   "gtversion": "null",
+   "version": "null",
+   "release": "null",
+   "isWHQL": "0",
+   "isNewest": "null",
+   "locationID": "null",
+   "sort1": "0",
+   "sort2": "null",
+   "numberOfResults": "100",
+   "isNewFeature": "0",
+   "gfeExclusive": "0",
+   "webExclusive": "0",
+   "null,null,null,null,null,null,null,null,null,null,null,null,": "",
+   "cudaToolkitID": "null",
+   "theSystemIsDc": "1",
+   "theUserRequestedCRD": "0"
+  }
+ ]
+}

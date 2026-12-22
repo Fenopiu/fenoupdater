@@ -24,8 +24,22 @@ public sealed class WmiDeviceScanner : IDeviceScanner
                 Model: (computer["Model"] as string ?? string.Empty).Trim(),
                 SystemSku: (computer["SystemSKUNumber"] as string)?.Trim(),
                 OsVersion: Environment.OSVersion.Version,
-                Architecture: RuntimeInformation.OSArchitecture.ToString().ToLowerInvariant());
+                Architecture: RuntimeInformation.OSArchitecture.ToString().ToLowerInvariant(),
+                IsPortable: ReadIsPortable());
         }, cancellationToken);
+
+    /// <summary>SMBIOS chassis types that are laptops or tablets (DMTF DSP0134 §7.4.1).</summary>
+    private static readonly HashSet<ushort> PortableChassis = [8, 9, 10, 11, 14, 30, 31, 32];
+
+    private static bool? ReadIsPortable()
+    {
+        using var searcher = new ManagementObjectSearcher("SELECT ChassisTypes FROM Win32_SystemEnclosure");
+        using var results = searcher.Get();
+        var types = results.Cast<ManagementBaseObject>()
+            .SelectMany(e => e["ChassisTypes"] as ushort[] ?? [])
+            .ToList();
+        return types.Count == 0 ? null : types.Any(PortableChassis.Contains);
+    }
 
     public Task<IReadOnlyList<Device>> GetDevicesAsync(CancellationToken cancellationToken) =>
         Task.Run<IReadOnlyList<Device>>(() =>

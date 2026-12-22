@@ -69,5 +69,7 @@ internal static class JsonReport
         recommended = o.IsRecommended,
         newest = o.IsNewest,
         sameSource = o.IsFromCurrentSource,
+        installable = o.Candidate.IsInstallable,
+        infoUrl = o.Candidate.InfoUri,
     };
 }

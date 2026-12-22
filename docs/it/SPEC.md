@@ -23,9 +23,20 @@ Solo **cataloghi e API ufficiali leggibili da un programma**. Nessuna lettura (s
 | `dell` | Produttore del PC | ✅ | Catalogo di Dell Command Update (XML, CAB) |
 | `hp` | Produttore del PC | ✅ | Catalogo SoftPaq / HP Image Assistant (XML + CVA) |
 | `wu` | Windows Update | ✅ | API di Windows Update Agent (aggiornamenti driver), Microsoft Update Catalog |
-| `intel`, `nvidia`, `amd`, … | Produttore del componente | in seguito | Solo tramite manifest/endpoint ufficiali dei loro strumenti |
+| `intel` | Produttore del componente | ✅ informativa | Pacchetto dati di Intel Driver & Support Assistant ([intel.md](providers/intel.md)) |
+| `nvidia` | Produttore del componente | ✅ informativa | Servizio dietro la ricerca driver di NVIDIA ([nvidia.md](providers/nvidia.md)) |
+| `amd`, … | Produttore del componente | in seguito | AMD: solo link alla pagina del produttore (le sue versioni non sono confrontabili con quella installata) |
 
 Ogni fonte è un **provider** con un'interfaccia comune (vedi AGENTS.md).
+
+**Versioni informative.** Intel pubblica solo hash SHA-1 e NVIDIA nessuno, quindi il §4.3 non si può rispettare. Le loro versioni sono **informative**:
+- compaiono nella riga del dispositivo con l'etichetta "non installabile da Feno Updater: scaricalo dal sito di <produttore>" e il link alla pagina ufficiale;
+- servono a riconoscere la fonte del driver installato (§3.2);
+- non vengono mai scaricate, installate, consigliate né incluse in "Aggiorna tutto". Lo garantisce il modello dei dati: una versione informativa non ha né hash né indirizzo di download.
+- se il driver installato è riconosciuto solo grazie a dati informativi, "Aggiorna tutto" tratta la fonte come sconosciuta: un aggiornamento installabile da un'altra fonte aspetta la conferma del cambio di fonte (§3.3).
+
+Gli endpoint dei produttori dei componenti sono usati dai loro strumenti ma non sono API pubbliche documentate: al massimo una richiesta per catalogo a ogni scansione, con cache (Intel 24 ore; tabelle prodotti NVIDIA 7 giorni, elenchi driver 24 ore), User-Agent onesto, e blocco in caso di formato inatteso.
+
 Macchine di test: Dell XPS (Windows 11), HP (Windows 10).
 
 ## 3. Regole su versioni e fonti
@@ -58,7 +69,7 @@ L'aggiornamento generico installa, per ogni dispositivo, **l'ultima versione del
 La fonte attuale deve essere ben visibile accanto al driver installato **prima** di qualsiasi richiesta di aggiornamento.
 
 ### 3.4 Scelte sul singolo driver
-Ogni riga mostra **tutte** le versioni disponibili da ogni fonte, ciascuna con il proprio tasto "Aggiorna a questa versione" e un'etichetta ("Consigliata da Dell", "Più recente (Intel, generica)").
+Ogni riga mostra **tutte** le versioni disponibili da ogni fonte, ciascuna con il proprio tasto "Aggiorna a questa versione" e un'etichetta ("Consigliata da Dell", "Più recente (Intel, generica)"). Le versioni informative (§2) hanno il link alla pagina del produttore al posto del tasto.
 
 **Downgrade** (sezione "Versioni precedenti", visibile in modalità semplice e avanzata, tasto "Torna a questa versione" + conferma). Le versioni precedenti provengono da:
 1. copie locali fatte da Feno Updater prima di ogni aggiornamento;
@@ -130,7 +141,7 @@ Opzioni comuni: `--json`, `--yes`, `--allow-source-change`, `--restore-point`, `
 
 ## 8. Privacy, attività in background, aggiornamento dell'app
 
-- **Nessuna telemetria.** Traffico di rete solo verso i cataloghi ufficiali, GitHub e, tramite Windows, i server di revoca dei certificati (CRL/OCSP) delle autorità che hanno firmato quei cataloghi. L'inventario hardware non viene mai inviato a nessuno.
+- **Nessuna telemetria.** Traffico di rete solo verso i cataloghi ufficiali, GitHub e, tramite Windows, i server di revoca dei certificati (CRL/OCSP) delle autorità che hanno firmato quei cataloghi. Inviamo solo ciò che serve a trovare i driver: il modello del PC a Dell, il modello della scheda video e la versione di Windows a NVIDIA. Mai l'elenco completo dell'hardware, numeri di serie o dati personali.
 - Log in `%LOCALAPPDATA%\FenoUpdater\logs`, senza dati sensibili; tasto "Apri cartella log".
 - Impostazioni in `%APPDATA%\FenoUpdater\settings.json`, condivise da GUI e riga di comando.
 - **Scansione periodica:** al primo avvio si chiede "Vuoi controllare automaticamente gli aggiornamenti?" → **Settimanale (consigliato)** / Giornaliero / Mensile / Annuale / Mai. Realizzata come attività dell'Utilità di pianificazione di Windows, per l'utente corrente, che esegue `fenoupdater scan --notify` (notifica di Windows). Nessun servizio sempre attivo, nessuna icona nell'area di notifica.
