@@ -36,6 +36,7 @@ public sealed class HttpCatalogFetcher : ICatalogFetcher
         var handler = new SocketsHttpHandler
         {
             AllowAutoRedirect = false,
+            UseCookies = false, // vendor servers get nothing that links one scan to the next
             AutomaticDecompression = DecompressionMethods.None,
             PooledConnectionLifetime = TimeSpan.FromMinutes(5),
             ConnectTimeout = TimeSpan.FromSeconds(30),

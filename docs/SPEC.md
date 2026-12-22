@@ -23,9 +23,20 @@ Only **official machine-readable catalogs and APIs**. No HTML scraping of vendor
 | `dell` | PC maker (OEM) | ✅ | Dell Command Update catalog (XML, CAB) |
 | `hp` | PC maker (OEM) | ✅ | HP SoftPaq / HP Image Assistant reference catalog (XML + CVA) |
 | `wu` | Windows Update | ✅ | Windows Update Agent API (driver updates), Microsoft Update Catalog |
-| `intel`, `nvidia`, `amd`, … | Component maker | later | Only via official manifests/endpoints of their own tools |
+| `intel` | Component maker | ✅ informational | Intel Driver & Support Assistant data bundle ([intel.md](providers/intel.md)) |
+| `nvidia` | Component maker | ✅ informational | Lookup service behind NVIDIA's driver search ([nvidia.md](providers/nvidia.md)) |
+| `amd`, … | Component maker | later | AMD: link to the vendor page only (its versions cannot be compared with the installed one) |
 
 Each source is a **provider** behind a common interface (see AGENTS.md).
+
+**Informational versions.** Intel publishes only SHA-1 hashes and NVIDIA none, so §4.3 cannot be met. Their versions are **informational**:
+- shown in the device row with the label "not installed by Feno Updater: get it from the <vendor> website" and a link to the vendor's official page;
+- used to recognise the installed driver's source (§3.2);
+- never downloaded, installed, recommended, or included in "Update all". The model enforces it: an informational version has no hash and no download address.
+- if the installed driver is recognised only through informational data, "Update all" treats the source as unknown: an installable update from another source waits for confirmation as a source change (§3.3).
+
+The component makers' endpoints are used by their own tools but are not documented public APIs: at most one request per catalog per scan, cached (Intel 24 h; NVIDIA product tables 7 days, driver lists 24 h), honest User-Agent, fail closed on any format change.
+
 Test machines: Dell XPS (Windows 11), HP (Windows 10).
 
 ## 3. Version and source rules
@@ -58,7 +69,7 @@ The generic update installs, for each device, **the latest version from the same
 The current source must be clearly visible next to the installed driver **before** any update is requested.
 
 ### 3.4 Per-driver choices
-Each driver row shows **all** available versions from every source, each with its own "Update to this version" button and labels ("Recommended by Dell", "Newest (Intel, generic)").
+Each driver row shows **all** available versions from every source, each with its own "Update to this version" button and labels ("Recommended by Dell", "Newest (Intel, generic)"). Informational versions (§2) have a link to the vendor page instead of the button.
 
 **Downgrade** ("Previous versions" section, visible in simple and advanced mode, button "Roll back to this version" + confirmation). Older versions come from:
 1. local backups made by Feno Updater before each update;

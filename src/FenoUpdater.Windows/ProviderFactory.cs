@@ -2,6 +2,8 @@ using System.Runtime.Versioning;
 using FenoUpdater.Core.Abstractions;
 using FenoUpdater.Core.Catalogs;
 using FenoUpdater.Core.Providers.Dell;
+using FenoUpdater.Core.Providers.Intel;
+using FenoUpdater.Core.Providers.Nvidia;
 using FenoUpdater.Windows.Catalogs;
 
 namespace FenoUpdater.Windows;
@@ -16,11 +18,16 @@ public static class ProviderFactory
 
     public static IReadOnlyList<IDriverProvider> CreateAll(HttpClient http)
     {
-        var fetcher = new HttpCatalogFetcher(http, Path.Combine(CacheDirectory, "catalogs"), DellDriverProvider.Hosts);
+        var catalogs = Path.Combine(CacheDirectory, "catalogs");
         var work = Path.Combine(CacheDirectory, "work");
+
+        // One fetcher per provider, each allowed only its own vendor's hosts.
+        HttpCatalogFetcher Fetcher(IEnumerable<string> hosts) => new(http, catalogs, hosts);
         return
         [
-            new DellDriverProvider(fetcher, new ExpandCabExtractor(), new AuthenticodeVerifier(), work),
+            new DellDriverProvider(Fetcher(DellDriverProvider.Hosts), new ExpandCabExtractor(), new AuthenticodeVerifier(), work),
+            new IntelDriverProvider(Fetcher(IntelDriverProvider.Hosts)),
+            new NvidiaDriverProvider(Fetcher(NvidiaDriverProvider.Hosts)),
         ];
     }
 }

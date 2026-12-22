@@ -164,4 +164,12 @@
     <value>Warning: the {0} catalog could not be read, so updates from {0} are missing. Try again later; if it happens again, report it on GitHub.</value>
     <comment>0 source name</comment>
   </data>
+  <data name="Tag_InfoOnly" xml:space="preserve">
+    <value>not installed by Feno Updater: get it from the {0} website</value>
+    <comment>0 source name, e.g. NVIDIA</comment>
+  </data>
+  <data name="Option_Details" xml:space="preserve">
+    <value>Vendor page: {0}</value>
+    <comment>0 web address of the vendor page (https, vendor host only)</comment>
+  </data>
 </root>

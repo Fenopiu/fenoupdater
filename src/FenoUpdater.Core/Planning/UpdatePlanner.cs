@@ -10,6 +10,9 @@ public enum SkipReason
 
     /// <summary>The device has no driver; v1 only updates existing drivers.</summary>
     NoInstalledDriver,
+
+    /// <summary>Newer versions exist only as informational candidates (vendor website, no hash).</summary>
+    NotInstallable,
 }
 
 /// <param name="ChangesSource">True when the target source differs from the detected one,
@@ -57,13 +60,15 @@ public sealed class UpdatePlanner(SourceDetector sourceDetector)
         var newer = candidates.Where(c => installed is null || c.Version > installed.Value).ToList();
         var older = candidates.Where(c => installed is { } v && c.Version < v).ToList();
 
+        // Informational candidates are shown but never chosen as a target (SPEC §2).
         var recommended = newer
+            .Where(c => c.IsInstallable)
             .OrderBy(c => c.Source.Priority)
             .ThenByDescending(c => c.Version)
             .FirstOrDefault();
         var newest = newer.OrderByDescending(c => c.Version).FirstOrDefault();
         var sameSourceLatest = detection.Source is { } current
-            ? newer.Where(c => c.Source.Id == current.Id).OrderByDescending(c => c.Version).FirstOrDefault()
+            ? newer.Where(c => c.IsInstallable && c.Source.Id == current.Id).OrderByDescending(c => c.Version).FirstOrDefault()
             : null;
 
         VersionOption ToOption(DriverCandidate c) => new(
@@ -84,7 +89,10 @@ public sealed class UpdatePlanner(SourceDetector sourceDetector)
             .Select(ToOption)
             .ToList();
 
-        return new DeviceAnalysis(device, detection, isFirmware, updates, previous, recommended, sameSourceLatest);
+        var currentSourceIsInformational = detection.Source is { } detected
+            && candidates.Where(c => c.Source.Id == detected.Id).All(c => c.IsInformational);
+
+        return new DeviceAnalysis(device, detection, isFirmware, updates, previous, recommended, sameSourceLatest, currentSourceIsInformational);
     }
 
     /// <summary>
@@ -110,7 +118,11 @@ public sealed class UpdatePlanner(SourceDetector sourceDetector)
             {
                 skipped.Add(new SkippedUpdate(analysis, SkipReason.NoInstalledDriver));
             }
-            else if (analysis.Detection.Confidence == SourceConfidence.Unknown)
+            else if (analysis.Recommended is null && analysis.SameSourceLatest is null)
+            {
+                skipped.Add(new SkippedUpdate(analysis, SkipReason.NotInstallable));
+            }
+            else if (analysis.Detection.Confidence == SourceConfidence.Unknown || analysis.CurrentSourceIsInformational)
             {
                 var item = new PlannedUpdate(analysis, analysis.Recommended!, ChangesSource: true);
                 (confirmedSourceChanges?.Contains(analysis.Device.InstanceId) == true ? items : pending).Add(item);
@@ -135,6 +147,11 @@ public sealed class UpdatePlanner(SourceDetector sourceDetector)
         if (target.DeviceInstanceId != analysis.Device.InstanceId)
         {
             throw new ArgumentException("The candidate belongs to a different device.", nameof(target));
+        }
+
+        if (!target.IsInstallable)
+        {
+            throw new ArgumentException("Informational candidates cannot be installed.", nameof(target));
         }
 
         var changesSource = analysis.Detection.Source?.Id != target.Source.Id;
