@@ -23,3 +23,7 @@ Thumbs.db
 tests/fixtures/**/*.exe
 tests/fixtures/**/*.cab
 tests/fixtures/**/*.zip
+
+## Local scan results: they contain hardware ids, serial numbers and MAC-derived GUIDs
+scan.*
+*.scan.json
