@@ -12,7 +12,7 @@ Source: the **Dell Command Update catalogs** published on `downloads.dell.com`. 
 | Per-model catalog | `https://{baseLocation}/{ManifestInformation@path}` from the index, e.g. `…/FOLDER15361626M/1/XPS_Notebook_0C87.cab` | About 265 KB CAB containing about 5 MB of XML. The SHA-256 in the index matches the CAB (observed). |
 | Big catalog | `https://downloads.dell.com/catalog/CatalogPC.cab` | Updated quarterly. **Not used.** |
 
-- **Choosing the catalog:** match the machine's system id against `GroupManifest/SupportedSystems/Brand/Model@systemID` (always `systemIDType="BIOS"`). The system id comes from `Win32_ComputerSystem.SystemSKUNumber`, e.g. `0C87`. **UNVERIFIED** on the XPS: check it with `Get-CimInstance Win32_ComputerSystem | Select Model,SystemSKUNumber`. Fallback: model name (`Model/Display`). Model names are not unique, so always prefer the system id.
+- **Choosing the catalog:** match the machine's system id against `GroupManifest/SupportedSystems/Brand/Model@systemID` (always `systemIDType="BIOS"`). The system id comes from `Win32_ComputerSystem.SystemSKUNumber`, e.g. `0C87`. **Verified** on the XPS 15 9570 test machine: `SystemSKUNumber` = `087C` = index `systemID`. Do not rely on the model name: it is not unique, and older entries are named only "9570", not "XPS 15 9570".
 - The XML is **UTF-16LE with BOM**. Default namespace `openmanage/cm/dm`.
 
 ## Per-model catalog format
@@ -32,6 +32,7 @@ Children:
 | `ComponentType@value` | `DRVR` driver, `BIOS`, `FRMW` firmware, `APAC` application (out of scope in v1) |
 | `Category@value` | e.g. NI network, AU audio, VI video, BI BIOS, CS chipset |
 | `SupportedDCHDevices/Device` | One per INF: `infType` (base / extension / component / app), **`version` = INF DriverVer**, and hardware ids from `<Generic>` and **`<PCIInfo vendorID deviceID subVendorID subDeviceID>`** |
+| `SupportedDevices/Device` | **Legacy (non-DCH) packages**, common in older models: `componentID`, a name and optionally `<PCIInfo>`; no per-INF version. Read only when `SupportedDCHDevices` is absent. |
 | `SupportedSystems/Brand/Model@systemID` | Models the package applies to |
 | `SupportedOperatingSystems/OperatingSystem` | `osCode` + `osArch` |
 | `Criticality@value` | 1 Recommended, 2 Urgent, 3 Optional, 4 Urgent - Security Fix |
@@ -41,6 +42,7 @@ Children:
 ## Matching
 
 - `PCIInfo` is rebuilt as `PCI\VEN_{vendorID}&DEV_{deviceID}&SUBSYS_{subDeviceID}{subVendorID}`. Windows lists this exact id among the device hardware ids, so matching is an exact, case-insensitive comparison.
+- Dell also uses `PCIInfo` for **HD Audio codecs** (e.g. Realtek `10EC:0298`). Windows reports those as `HDAUDIO\FUNC_01&VEN_10EC&DEV_0298&SUBSYS_1028087C` (or `INTELAUDIO\…`) with the **SUBSYS order reversed** (subsystem vendor first). Each `PCIInfo` therefore also yields the `HDAUDIO` and `INTELAUDIO` forms.
 - Many Intel packages also match **software components** (`SWC\…`), `ACPI\…` and `USB\…` ids. Windows enumerates these as devices too.
 - Coverage in the real XPS 13 9340 catalog (189 components):
 
@@ -54,6 +56,7 @@ Children:
   Drivers are therefore matchable. BIOS and firmware need their own logic (open question 2).
 - Only `base` and `component` INFs are matched. `extension` INFs do not set the version Windows reports for the device.
 - **Version:** use the matching INF's `Device@version`, **not** `vendorVersion`. For example, the Wi-Fi package `35.24.1298` contains the base INF `23.30.0.6`. INFs without a parsable version are skipped: `vendorVersion` is a different number and would give false comparisons.
+- **Legacy packages** have no per-INF version: there `vendorVersion` *is* the driver version. Verified on the XPS 15 9570: package `T2GDD` `6.0.8991.1` = installed Realtek DriverVer `6.0.8991.1`.
 - **Fail closed:** no candidates when the manufacturer is not Dell or the system id is missing; only `DRVR` components are mapped; components without a valid SHA-256 or with a download URL outside `https://downloads.dell.com` (or `dl.dell.com`) on the default port are dropped.
 - **OS filter** (`osCode`, observed). Windows 10 and 11 both report 10.0; build ≥ 22000 means Windows 11.
 
@@ -64,6 +67,17 @@ Children:
 
   Components without `SupportedOperatingSystems` (BIOS) are OS-independent.
 - **Older versions are listed** in the same catalog. For example, there are 18 BIOS releases from 1.12.0 to 1.31.1, each with its own path and hash. This gives us downgrade options (SPEC §3.4).
+
+## Real machine check (XPS 15 9570, Windows 11, 2026-12-22)
+
+| Device | Installed | Result |
+|---|---|---|
+| Killer Wi-Fi 1535 | 12.0.0.1118 | Source Dell (Certain), up to date (DCH package `4FFJF`) |
+| Realtek Audio | 6.0.8991.1 | Source Dell (Certain), up to date (legacy package `T2GDD`) |
+| Intel UHD 630 | 31.0.101.2145 | Source unknown: newer than Dell's latest 27.20.100.9664, which is offered as a rollback |
+| NVIDIA GTX 1050 Ti | 32.0.15.8278 | Source unknown: newer than Dell's latest 30.0.14.9649, offered as a rollback |
+
+Covered by `Xps9570RealDevicesTests`. The graphics drivers will be attributed once the Windows Update provider reads the update history.
 
 ## Integrity
 
@@ -111,8 +125,8 @@ Children:
 
 ## Open questions
 
-1. Does `SystemSKUNumber` equal the index `systemID` on the XPS? Check on the real machine.
-2. BIOS/firmware: read the installed BIOS from `Win32_BIOS.SMBIOSBIOSVersion` and compare it with BIOS components, instead of matching hardware ids. Dock and other firmware (FRMW) needs the device present.
+1. ~~Does `SystemSKUNumber` equal the index `systemID`?~~ Yes, verified on the XPS 15 9570 (`087C`).
+2. BIOS/firmware: read the installed BIOS from `Win32_BIOS.SMBIOSBIOSVersion` (on the 9570: `1.27.0`, which is also the newest BIOS in its catalog) and compare it with BIOS components, instead of matching hardware ids. Dock and other firmware (FRMW) needs the device present.
 3. What to do with the 4 drivers without hardware ids (e.g. Processor Power Management)? Show them as "model-level" packages, or skip them in v1?
 4. Exact DUP exit codes for the current DUP framework.
 5. Optional: ask Dell Legal for an explicit statement on automated catalog access.

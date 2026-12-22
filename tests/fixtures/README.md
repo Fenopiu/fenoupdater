@@ -4,8 +4,9 @@ Trimmed **real** vendor data used by the parser tests. Never invent catalog form
 
 | Folder | Content | Origin |
 |---|---|---|
-| `dell/CatalogIndexPC.trimmed.xml` | 2 `GroupManifest` entries (XPS 13 9340 `0C87`, Latitude 7440 `0C0B`) | `https://downloads.dell.com/catalog/CatalogIndexPC.cab`, version 2026.12.18 |
+| `dell/CatalogIndexPC.trimmed.xml` | 3 `GroupManifest` entries (XPS 13 9340 `0C87`, XPS 15 9570 `087C`, Latitude 7440 `0C0B`) | `https://downloads.dell.com/catalog/CatalogIndexPC.cab`, version 2026.12.18 |
 | `dell/XPS_Notebook_0C87.trimmed.xml` | 6 `SoftwareComponent`s kept verbatim: 2 BIOS, 2 Intel Wi-Fi, Realtek USB audio, Realtek Audio | Per-model catalog `XPS_Notebook_0C87.cab`, version 2026.12.18 |
+| `dell/XPS_Notebook_087C.trimmed.xml` | 7 components of the project's test machine (XPS 15 9570): legacy Realtek audio, NVIDIA and Intel graphics, DCH Killer Wi-Fi, legacy entry without ids, BIOS 1.27.0 | Per-model catalog `XPS_Notebook_087C.cab`, version 2026.12.18 (SHA-256 matched the index) |
 
 Rules:
 - Dell publishes UTF-16; fixtures are converted to UTF-8 so diffs are readable. A test covers UTF-16 input.

@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trimmed from the real Dell catalog XPS_Notebook_087C.cab (XPS 15 9570, version 2026.12.18), downloaded
+     2026-12-22 from https://downloads.dell.com; SHA-256 matched the index. Converted from UTF-16 to UTF-8;
+     components kept verbatim. Older models use the legacy SupportedDevices/Device/PCIInfo format:
+     Realtek HD Audio T2GDD (6.0.8991.1) and 88CX0, NVIDIA PCH92, Intel UHD 43CRJ, plus Killer Wi-Fi 4FFJF (DCH),
+     Realtek USB audio CCGX7 (componentID only, no ids) and BIOS 1.27.0. See docs/providers/dell.md. -->
+<Manifest baseLocation="downloads.dell.com" dateTime="2026-12-18T07:05:52-06:00" identifier="5985e218-0950-4f4d-9168-4ade1c251d01" releaseID="D0T8G" version="2026.12.18" xmlns="openmanage/cm/dm">
+  <SoftwareComponent schemaVersion="3.0" releaseID="T2GDD" releaseDate="August 26, 2020" vendorVersion="6.0.8991.1" dellVersion="A10" packageType="LWXP" path="FOLDER06445667M/4/Realtek-High-Definition-Audio-Driver_T2GDD_WIN_6.0.8991.1_A10_02.EXE" packageID="T2GDD" dateTime="2020-07-21T23:55:38-05:00" size="431073760" identifier="108c92b8-b967-401a-b256-59cb994d6270">
+    <Name>
+      <Display lang="en"><![CDATA[Realtek High Definition Audio Driver]]></Display>
+    </Name>
+    <ComponentType value="DRVR">
+      <Display lang="en"><![CDATA[Driver]]></Display>
+    </ComponentType>
+    <Description>
+      <Display lang="en"><![CDATA[This package contains the driver for the Realtek High Definition audio codec. Audio driver is the software that helps your operating system to communicate with audio devices such as internal sound cards, speakers, headsets, and microphones. This update addresses the Intel Security Advisory INTEL-SA-00354. A security advisory is a statement when a security vulnerability impacts a product, and a remedy is available for the vulnerability.]]></Display>
+    </Description>
+    <Category value="AU">
+      <Display lang="en"><![CDATA[Audio]]></Display>
+    </Category>
+    <SupportedDevices>
+      <Device componentID="100352" embedded="false">
+        <PCIInfo deviceID="0298" vendorID="10EC" subDeviceID="087C" subVendorID="1028" />
+        <PCIInfo deviceID="0298" vendorID="10EC" subDeviceID="087D" subVendorID="1028" />
+        <Display><![CDATA[Realtek High Definition Audio]]></Display>
+      </Device>
+    </SupportedDevices>
+    <SupportedSystems>
+      <Brand key="53" prefix="XPSNOTEBOOK">
+        <Display lang="en"><![CDATA[XPS Notebook]]></Display>
+        <Model systemID="087C">
+          <Display lang="en"><![CDATA[9570]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <SupportedOperatingSystems>
+      <OperatingSystem osCode="W21H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL3" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+    </SupportedOperatingSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=T2GDD">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="2">
+      <Display lang="en"><![CDATA[Urgent]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">3fa435cedcc7a55370c4b1196ef3ca77</Hash>
+      <Hash algorithm="SHA256">4c16b223603f9887840a11dae0deb1117496b97def495255d91fabbf2be77e7e</Hash>
+      <Hash algorithm="SHA1">01acea0939da4fb2425be288e266e85b87c75de3</Hash>
+    </Cryptography>
+  </SoftwareComponent>
+  <SoftwareComponent schemaVersion="3.0" releaseID="88CX0" releaseDate="November 09, 2020" vendorVersion="6.0.1.8656" dellVersion="A06" packageType="LWXP" path="FOLDER05570422M/6/Realtek-High-Definition-Audio-Driver_88CX0_WIN_6.0.1.8656_A06_03.EXE" packageID="88CX0" dateTime="2019-04-17T01:51:23-05:00" size="267597464" identifier="ba953bc6-d15a-4655-915a-d5367a344f98">
+    <Name>
+      <Display lang="en"><![CDATA[Realtek High Definition Audio Driver]]></Display>
+    </Name>
+    <ComponentType value="DRVR">
+      <Display lang="en"><![CDATA[Driver]]></Display>
+    </ComponentType>
+    <Description>
+      <Display lang="en"><![CDATA[This package contains the Realtek High Definition audio driver. Audio driver is the software that helps your operating system to communicate with audio devices such as internal sound cards, speakers, headsets, and microphones.]]></Display>
+    </Description>
+    <Category value="AU">
+      <Display lang="en"><![CDATA[Audio]]></Display>
+    </Category>
+    <SupportedDevices>
+      <Device componentID="100352" embedded="false">
+        <PCIInfo deviceID="0298" vendorID="10EC" subDeviceID="087C" subVendorID="1028" />
+        <PCIInfo deviceID="0298" vendorID="10EC" subDeviceID="087D" subVendorID="1028" />
+        <Display><![CDATA[Realtek High Definition Audio]]></Display>
+      </Device>
+    </SupportedDevices>
+    <SupportedSystems>
+      <Brand key="53" prefix="XPSNOTEBOOK">
+        <Display lang="en"><![CDATA[XPS Notebook]]></Display>
+        <Model systemID="087C">
+          <Display lang="en"><![CDATA[9570]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <SupportedOperatingSystems>
+      <OperatingSystem osCode="W10P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL3" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+    </SupportedOperatingSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=88CX0">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="1">
+      <Display lang="en"><![CDATA[Recommended]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">93920500eb1b298e6d1e2608027adc23</Hash>
+      <Hash algorithm="SHA256">79883123c622380e2f98daeebdc646ae55055d2759a2028e559017feba3e3d9f</Hash>
+      <Hash algorithm="SHA1">185020c18902c004fe9beceac73a74e4fffd4f0c</Hash>
+    </Cryptography>
+  </SoftwareComponent>
+  <SoftwareComponent schemaVersion="3.0" releaseID="PCH92" releaseDate="December 14, 2021" vendorVersion="30.0.14.9649" dellVersion="A09" packageType="LWXP" path="FOLDER07881234M/1/NVIDIA-Graphics-Driver_PCH92_WIN_30.0.14.9649_A09.EXE" packageID="PCH92" dateTime="2021-10-26T00:18:55-05:00" size="894030304" identifier="e0b2f379-646d-4292-a4c1-a1942207d6f6">
+    <Name>
+      <Display lang="en"><![CDATA[NVIDIA Graphics Driver]]></Display>
+    </Name>
+    <ComponentType value="DRVR">
+      <Display lang="en"><![CDATA[Driver]]></Display>
+    </ComponentType>
+    <Description>
+      <Display lang="en"><![CDATA[This package contains the NVIDIA graphics driver. A graphics or video driver is the software that enables communication between the graphics card and the operating system, games, and applications.]]></Display>
+    </Description>
+    <Category value="VI">
+      <Display lang="en"><![CDATA[Video]]></Display>
+    </Category>
+    <SupportedDevices>
+      <Device componentID="100688" embedded="false">
+        <PCIInfo deviceID="1C8C" vendorID="10DE" subDeviceID="087C" subVendorID="1028" />
+        <PCIInfo deviceID="1C8D" vendorID="10DE" subDeviceID="07BE" subVendorID="1028" />
+        <PCIInfo deviceID="1C8D" vendorID="10DE" subDeviceID="087C" subVendorID="1028" />
+        <PCIInfo deviceID="1F91" vendorID="10DE" subDeviceID="0905" subVendorID="1028" />
+        <Display><![CDATA[nVIDIA Gfx N18P-G0/G1 Driver]]></Display>
+      </Device>
+    </SupportedDevices>
+    <SupportedSystems>
+      <Brand key="53" prefix="XPSNOTEBOOK">
+        <Display lang="en"><![CDATA[XPS Notebook]]></Display>
+        <Model systemID="087C">
+          <Display lang="en"><![CDATA[9570]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <SupportedOperatingSystems>
+      <OperatingSystem osCode="W21H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+    </SupportedOperatingSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=PCH92">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="2">
+      <Display lang="en"><![CDATA[Urgent]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">f52121cdd9ebc9b27ab39ded19d70828</Hash>
+      <Hash algorithm="SHA256">6678b78cde3dc94f492e93151183d1272a072621dd80e5516e9bf9a157136597</Hash>
+      <Hash algorithm="SHA1">0e0f2d58820058c26b14b64bcbe9d8ff645de31d</Hash>
+    </Cryptography>
+  </SoftwareComponent>
+  <SoftwareComponent schemaVersion="3.0" releaseID="43CRJ" releaseDate="October 21, 2021" vendorVersion="27.20.100.9664" dellVersion="A09" packageType="LWXP" path="FOLDER07521004M/4/Intel-UHD-Graphics-Driver_43CRJ_WIN_27.20.100.9664_A09_02.EXE" packageID="43CRJ" dateTime="2021-05-19T00:19:59-05:00" size="457297480" identifier="e16a0491-81ec-45b0-bd78-211b4fccb498">
+    <Name>
+      <Display lang="en"><![CDATA[Intel UHD Graphics Driver]]></Display>
+    </Name>
+    <ComponentType value="DRVR">
+      <Display lang="en"><![CDATA[Driver]]></Display>
+    </ComponentType>
+    <Description>
+      <Display lang="en"><![CDATA[The package contains the Intel UHD graphics driver for 8th generation Intel processors. A graphics or video driver is the software that enables communication between the graphics card and the operating system, games, and applications. This update addresses the Intel Security Advisories INTEL-SA-00508 and INTEL-SA-00566. A security advisory is a statement when a security vulnerability impacts a product, and a remedy is available for the vulnerability.]]></Display>
+    </Description>
+    <Category value="VI">
+      <Display lang="en"><![CDATA[Video]]></Display>
+    </Category>
+    <SupportedDevices>
+      <Device componentID="103292" embedded="false">
+        <PCIInfo deviceID="3E9B" vendorID="8086" subDeviceID="087C" subVendorID="1028" />
+        <Display><![CDATA[Intel HD Gfx Driver]]></Display>
+      </Device>
+      <Device componentID="108425" embedded="false">
+        <PCIInfo deviceID="3E94" vendorID="8086" subDeviceID="087D" subVendorID="1028" />
+        <PCIInfo deviceID="3E9B" vendorID="8086" subDeviceID="087D" subVendorID="1028" />
+        <Display><![CDATA[Intel HD Gfx Driver]]></Display>
+      </Device>
+    </SupportedDevices>
+    <SupportedSystems>
+      <Brand key="53" prefix="XPSNOTEBOOK">
+        <Display lang="en"><![CDATA[XPS Notebook]]></Display>
+        <Model systemID="087C">
+          <Display lang="en"><![CDATA[9570]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <SupportedOperatingSystems>
+      <OperatingSystem osCode="W21H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+    </SupportedOperatingSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=43CRJ">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="2">
+      <Display lang="en"><![CDATA[Urgent]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">2c0587017c1a9f7f128464f5ab291900</Hash>
+      <Hash algorithm="SHA256">10096e077d3e6c4788e3d7bbedcf4684e7e8e2d474b9b86636b4c793bb53fad8</Hash>
+      <Hash algorithm="SHA1">29557f9d03dc6947c24ceda309febfbc5862e519</Hash>
+    </Cryptography>
+  </SoftwareComponent>
+  <SoftwareComponent schemaVersion="3.0" releaseID="4FFJF" releaseDate="October 25, 2021" vendorVersion="12.0.0.1118" dellVersion="A17" packageType="LW64" path="FOLDER07416629M/6/Killer-1435-1435s-1535-Wi-Fi-Driver_4FFJF_WIN64_12.0.0.1118_A17_05.EXE" packageID="4FFJF" dateTime="2021-05-19T08:23:03-05:00" size="21856584" identifier="179fbc5f-457f-48bf-8e32-dfaebd4c07c0" baseBuildNumber="0">
+    <Name>
+      <Display lang="en"><![CDATA[Killer 1435/1435s/1535 Wi-Fi Driver]]></Display>
+    </Name>
+    <ComponentType value="DRVR">
+      <Display lang="en"><![CDATA[Driver]]></Display>
+    </ComponentType>
+    <Description>
+      <Display lang="en"><![CDATA[This package contains the Killer 1435, 1435s, and 1535 Wi-Fi driver. Wireless drivers help your operating system to communicate with wireless devices such as wireless cards and network interface controllers.]]></Display>
+    </Description>
+    <Category value="NI">
+      <Display lang="en"><![CDATA[Network]]></Display>
+    </Category>
+    <SupportedDCHDevices>
+      <Device componentID="16048" guid="5fc0595c-127d-4be7-a560-2ca082062ae0" infType="base" componentType="DRVR" version="12.0.0.1118">
+        <PCIInfo deviceID="003E" vendorID="168C" subDeviceID="0310" subVendorID="1028" />
+        <PCIInfo deviceID="003E" vendorID="168C" subDeviceID="1435" subVendorID="1A56" />
+        <PCIInfo deviceID="003E" vendorID="168C" subDeviceID="535B" subVendorID="1A56" />
+        <PCIInfo deviceID="003E" vendorID="168C" subDeviceID="0410" subVendorID="1028" />
+        <PCIInfo deviceID="003E" vendorID="168C" subDeviceID="143A" subVendorID="1A56" />
+        <PCIInfo deviceID="0042" vendorID="168C" subDeviceID="1810" subVendorID="1028" />
+        <PCIInfo deviceID="003E" vendorID="168C" subDeviceID="364A" subVendorID="1028" />
+        <PCIInfo deviceID="003E" vendorID="168C" subDeviceID="1535" subVendorID="1A56" />
+      </Device>
+      <Device componentID="16048" guid="8b9693fe-7087-4a88-b18f-de2fe3bb084e" infType="extension" componentType="DRVR" id="{5AFF9434-8CF0-4FBA-AA68-6669000CB34A}" version="2.4.3337.0" />
+      <Device componentID="16048" guid="95656689-1fc8-42ee-bae6-caf8155f9a7e" infType="component" componentType="DRVR" version="2.4.3337.0">
+        <Generic>SWC\VID_1A56&amp;PID_1000&amp;SID_0001</Generic>
+        <Generic>SWC\VID_1A56&amp;PID_1000&amp;SID_0002</Generic>
+        <Generic>SWC\VID_1A56&amp;PID_1000&amp;SID_0003</Generic>
+        <Generic>SWC\VID_1A56&amp;PID_1000&amp;SID_0004</Generic>
+        <Generic>SWC\VID_1A56&amp;PID_1000&amp;SID_0005</Generic>
+      </Device>
+    </SupportedDCHDevices>
+    <SupportedSystems>
+      <Brand key="53" prefix="XPSNOTEBOOK">
+        <Display lang="en"><![CDATA[XPS Notebook]]></Display>
+        <Model systemID="087C">
+          <Display lang="en"><![CDATA[9570]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <SupportedOperatingSystems>
+      <OperatingSystem osCode="W21H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+    </SupportedOperatingSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=4FFJF">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="2">
+      <Display lang="en"><![CDATA[Urgent]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">2b3460f571c32bce13a14434f12cadea</Hash>
+      <Hash algorithm="SHA256">956314b3546d06073c72a838e7ce7925cd1affe16a8c9641beeb41fd22c51b67</Hash>
+      <Hash algorithm="SHA1">5b2372d67c93026d6b23491986787a72b4f0b430</Hash>
+    </Cryptography>
+    <AppliesTo>
+      <DeviceInformation>Killer 1435-1535 WLAN driver</DeviceInformation>
+    </AppliesTo>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10.0" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="0">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>5fc0595c-127d-4be7-a560-2ca082062ae0</Device>
+      <Device>8b9693fe-7087-4a88-b18f-de2fe3bb084e</Device>
+      <Device>95656689-1fc8-42ee-bae6-caf8155f9a7e</Device>
+    </DeviceGroup>
+  </SoftwareComponent>
+  <SoftwareComponent schemaVersion="3.0" releaseID="CCGX7" releaseDate="March 12, 2021" vendorVersion="6.3.9600.2277" dellVersion="A19" packageType="LWXP" path="FOLDER06996363M/7/Realtek-USB-Audio-DCH-Driver_CCGX7_WIN_6.3.9600.2277_A19_03.EXE" packageID="CCGX7" dateTime="2021-01-25T08:06:02-06:00" size="24609664" identifier="fe671799-d328-4621-9978-19522bf7d6f3">
+    <Name>
+      <Display lang="en"><![CDATA[Realtek USB Audio DCH Driver]]></Display>
+    </Name>
+    <ComponentType value="DRVR">
+      <Display lang="en"><![CDATA[Driver]]></Display>
+    </ComponentType>
+    <Description>
+      <Display lang="en"><![CDATA[This package contains the DCH driver for the Realtek ALC3263 USB audio codec. Audio driver is the software that helps your operating system to communicate with audio devices such as internal sound cards, speakers, headsets, and microphones.]]></Display>
+    </Description>
+    <Category value="DK">
+      <Display lang="en"><![CDATA[Docks/Stands]]></Display>
+    </Category>
+    <SupportedDevices>
+      <Device componentID="103620" embedded="false">
+        <PnPInfo>
+          <PNPID>0BDA</PNPID>
+          <PnPProductID>4014</PnPProductID>
+        </PnPInfo>
+        <PnPInfo>
+          <PNPID>0BDA</PNPID>
+          <PnPProductID>402E</PnPProductID>
+        </PnPInfo>
+        <Display><![CDATA[Realtek ALC3263 USB Audio Codec]]></Display>
+      </Device>
+    </SupportedDevices>
+    <SupportedSystems>
+      <Brand key="53" prefix="XPSNOTEBOOK">
+        <Display lang="en"><![CDATA[XPS Notebook]]></Display>
+        <Model systemID="087C">
+          <Display lang="en"><![CDATA[9570]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <SupportedOperatingSystems>
+      <OperatingSystem osCode="W10P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL3" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+    </SupportedOperatingSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=CCGX7">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="1">
+      <Display lang="en"><![CDATA[Recommended]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">eec00dbeb0a984aebca1e5a87e3ad26f</Hash>
+      <Hash algorithm="SHA256">9f9baf0de7ecb927f1363214ae7256b3341a050687d85a337d2e1461eca8a434</Hash>
+      <Hash algorithm="SHA1">67481786da8a4a2e81d6bae5dfc8db965767e010</Hash>
+    </Cryptography>
+  </SoftwareComponent>
+  <SoftwareComponent schemaVersion="3.0" releaseID="JKVJH" releaseDate="September 12, 2022" vendorVersion="1.27.0" dellVersion="1.27.0" packageType="LWXP" path="FOLDER08877983M/1/XPS_9570_1.27.0.exe" packageID="JKVJH" dateTime="2022-07-25T20:44:36-05:00" size="21630720" identifier="cf74e8dc-750e-4131-81d0-b8a2d5f5b38c">
+    <Name>
+      <Display lang="en"><![CDATA[Dell XPS 15 9570 System BIOS]]></Display>
+    </Name>
+    <ComponentType value="BIOS">
+      <Display lang="en"><![CDATA[BIOS]]></Display>
+    </ComponentType>
+    <Description>
+      <Display lang="en"><![CDATA[This package contains the Dell system BIOS update. BIOS is a firmware package that is embedded on a small memory chip on the system board. It controls the keyboard, monitor, disk drives, and other devices.]]></Display>
+    </Description>
+    <Category value="BI">
+      <Display lang="en"><![CDATA[BIOS]]></Display>
+    </Category>
+    <SupportedDevices>
+      <Device componentID="159" embedded="false">
+        <Display><![CDATA[XPS 15 9570 System BIOS]]></Display>
+      </Device>
+    </SupportedDevices>
+    <SupportedSystems>
+      <Brand key="53" prefix="XPSNOTEBOOK">
+        <Display lang="en"><![CDATA[XPS Notebook]]></Display>
+        <Model systemID="087C">
+          <Display lang="en"><![CDATA[9570]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=JKVJH">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="1">
+      <Display lang="en"><![CDATA[Recommended]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">8c25ccfaa2ddd72a2e2976f62ded4957</Hash>
+      <Hash algorithm="SHA256">2425954ba9a7cf7dc6571aaa68d6054a78f8e1349f714a4a0d5a3b8177caebdb</Hash>
+      <Hash algorithm="SHA1">4ab72fc22378e7b0f26f611d91766419bd80c299</Hash>
+    </Cryptography>
+  </SoftwareComponent>
+</Manifest>

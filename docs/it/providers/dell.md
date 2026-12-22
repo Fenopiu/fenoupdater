@@ -12,7 +12,7 @@ Fonte: i **cataloghi di Dell Command Update** pubblicati su `downloads.dell.com`
 | Catalogo del modello | `https://{baseLocation}/{ManifestInformation@path}` dall'indice, es. `…/FOLDER15361626M/1/XPS_Notebook_0C87.cab` | CAB di circa 265 KB con circa 5 MB di XML. Lo SHA-256 nell'indice corrisponde al CAB (osservato). |
 | Catalogo completo | `https://downloads.dell.com/catalog/CatalogPC.cab` | Aggiornato ogni tre mesi. **Non usato.** |
 
-- **Scelta del catalogo:** si confronta il system id della macchina con `GroupManifest/SupportedSystems/Brand/Model@systemID` (sempre `systemIDType="BIOS"`). Il system id si legge da `Win32_ComputerSystem.SystemSKUNumber`, es. `0C87`. **NON VERIFICATO** sull'XPS: controllalo con `Get-CimInstance Win32_ComputerSystem | Select Model,SystemSKUNumber`. In alternativa si usa il nome del modello (`Model/Display`). I nomi dei modelli non sono univoci, quindi va sempre preferito il system id.
+- **Scelta del catalogo:** si confronta il system id della macchina con `GroupManifest/SupportedSystems/Brand/Model@systemID` (sempre `systemIDType="BIOS"`). Il system id si legge da `Win32_ComputerSystem.SystemSKUNumber`, es. `0C87`. **Verificato** sull'XPS 15 9570 di test: `SystemSKUNumber` = `087C` = `systemID` dell'indice. Non bisogna basarsi sul nome del modello: non è univoco, e le voci più vecchie si chiamano solo "9570", non "XPS 15 9570".
 - L'XML è in **UTF-16LE con BOM**. Namespace predefinito `openmanage/cm/dm`.
 
 ## Formato del catalogo del modello
@@ -32,6 +32,7 @@ Elementi figli:
 | `ComponentType@value` | `DRVR` driver, `BIOS`, `FRMW` firmware, `APAC` applicazione (fuori dalla v1) |
 | `Category@value` | es. NI rete, AU audio, VI video, BI BIOS, CS chipset |
 | `SupportedDCHDevices/Device` | Uno per INF: `infType` (base / extension / component / app), **`version` = DriverVer dell'INF**, e gli hardware ID da `<Generic>` e da **`<PCIInfo vendorID deviceID subVendorID subDeviceID>`** |
+| `SupportedDevices/Device` | **Pacchetti legacy (non DCH)**, frequenti nei modelli più vecchi: `componentID`, un nome e a volte `<PCIInfo>`; nessuna versione per INF. Si legge solo se manca `SupportedDCHDevices`. |
 | `SupportedSystems/Brand/Model@systemID` | Modelli a cui si applica il pacchetto |
 | `SupportedOperatingSystems/OperatingSystem` | `osCode` + `osArch` |
 | `Criticality@value` | 1 Consigliato, 2 Urgente, 3 Facoltativo, 4 Urgente - Correzione di sicurezza |
@@ -41,6 +42,7 @@ Elementi figli:
 ## Corrispondenza con i dispositivi
 
 - `PCIInfo` viene ricostruito come `PCI\VEN_{vendorID}&DEV_{deviceID}&SUBSYS_{subDeviceID}{subVendorID}`. Windows elenca proprio questo ID tra gli hardware ID del dispositivo, quindi il confronto è esatto e senza distinzione tra maiuscole e minuscole.
+- Dell usa `PCIInfo` anche per i **codec HD Audio** (es. Realtek `10EC:0298`). Windows li indica come `HDAUDIO\FUNC_01&VEN_10EC&DEV_0298&SUBSYS_1028087C` (o `INTELAUDIO\…`) con l'**ordine del SUBSYS invertito** (prima il produttore del sottosistema). Per questo ogni `PCIInfo` genera anche le forme `HDAUDIO` e `INTELAUDIO`.
 - Molti pacchetti Intel corrispondono anche a **componenti software** (`SWC\…`) e a ID `ACPI\…` e `USB\…`. Anche questi Windows li enumera come dispositivi.
 - Copertura nel catalogo reale dell'XPS 13 9340 (189 componenti):
 
@@ -54,6 +56,7 @@ Elementi figli:
   I driver quindi si possono abbinare ai dispositivi. BIOS e firmware richiedono una logica a parte (domanda aperta 2).
 - Si considerano solo gli INF `base` e `component`. Gli INF `extension` non determinano la versione che Windows mostra per il dispositivo.
 - **Versione:** si usa il `Device@version` dell'INF corrispondente, **non** `vendorVersion`. Per esempio, il pacchetto Wi-Fi `35.24.1298` contiene l'INF base `23.30.0.6`. Gli INF senza una versione leggibile vengono ignorati: `vendorVersion` è un numero diverso e darebbe confronti sbagliati.
+- I **pacchetti legacy** non hanno una versione per INF: lì `vendorVersion` *è* la versione del driver. Verificato sull'XPS 15 9570: pacchetto `T2GDD` `6.0.8991.1` = DriverVer del Realtek installato `6.0.8991.1`.
 - **In caso di dubbio si blocca:** nessun candidato se il produttore non è Dell o se manca il system id; si considerano solo i componenti `DRVR`; si scartano i componenti senza uno SHA-256 valido o con un URL di download diverso da `https://downloads.dell.com` (o `dl.dell.com`) sulla porta predefinita.
 - **Filtro per sistema operativo** (`osCode`, osservato). Windows 10 e 11 risultano entrambi 10.0; una build ≥ 22000 significa Windows 11.
 
@@ -64,6 +67,17 @@ Elementi figli:
 
   I componenti senza `SupportedOperatingSystems` (BIOS) valgono per qualsiasi sistema operativo.
 - **Le versioni precedenti sono elencate** nello stesso catalogo. Per esempio ci sono 18 versioni del BIOS, dalla 1.12.0 alla 1.31.1, ognuna con percorso e hash propri. Questo ci dà le opzioni di downgrade (SPEC §3.4).
+
+## Verifica sulla macchina reale (XPS 15 9570, Windows 11, 22/12/2026)
+
+| Dispositivo | Installato | Risultato |
+|---|---|---|
+| Wi-Fi Killer 1535 | 12.0.0.1118 | Fonte Dell (Certa), aggiornato (pacchetto DCH `4FFJF`) |
+| Realtek Audio | 6.0.8991.1 | Fonte Dell (Certa), aggiornato (pacchetto legacy `T2GDD`) |
+| Intel UHD 630 | 31.0.101.2145 | Fonte sconosciuta: più recente dell'ultima Dell 27.20.100.9664, proposta come versione precedente |
+| NVIDIA GTX 1050 Ti | 32.0.15.8278 | Fonte sconosciuta: più recente dell'ultima Dell 30.0.14.9649, proposta come versione precedente |
+
+Coperto da `Xps9570RealDevicesTests`. I driver grafici verranno attribuiti quando il provider di Windows Update leggerà la cronologia degli aggiornamenti.
 
 ## Integrità
 
@@ -111,8 +125,8 @@ Elementi figli:
 
 ## Domande aperte
 
-1. `SystemSKUNumber` coincide con il `systemID` dell'indice sull'XPS? Da verificare sulla macchina reale.
-2. BIOS/firmware: leggere il BIOS installato da `Win32_BIOS.SMBIOSBIOSVersion` e confrontarlo con i componenti BIOS, invece di cercare corrispondenze di hardware ID. Il firmware di dock e altri dispositivi (FRMW) richiede che il dispositivo sia collegato.
+1. ~~`SystemSKUNumber` coincide con il `systemID` dell'indice?~~ Sì, verificato sull'XPS 15 9570 (`087C`).
+2. BIOS/firmware: leggere il BIOS installato da `Win32_BIOS.SMBIOSBIOSVersion` (sul 9570: `1.27.0`, che è anche il BIOS più recente nel suo catalogo) e confrontarlo con i componenti BIOS, invece di cercare corrispondenze di hardware ID. Il firmware di dock e altri dispositivi (FRMW) richiede che il dispositivo sia collegato.
 3. Cosa fare con i 4 driver senza hardware ID (es. Processor Power Management)? Mostrarli come pacchetti "per il modello" o ignorarli nella v1?
 4. Codici di uscita esatti per la versione attuale dei DUP.
 5. Facoltativo: chiedere a Dell Legal una conferma esplicita sull'accesso automatico ai cataloghi.

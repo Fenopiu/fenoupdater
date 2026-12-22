@@ -56,13 +56,21 @@ public static class DellCandidateMapper
 
     // Only drivers are mapped. BIOS/firmware carry no hardware ids: matching them needs the BIOS
     // version from Win32_BIOS (open question in docs/providers/dell.md).
-    // The version is the INF DriverVer; INFs without a parsable version are skipped, because the
-    // package vendorVersion is a different number and would give false comparisons.
+    // DCH packages: the version is the INF DriverVer; INFs without a parsable version are skipped,
+    // because the package vendorVersion is a different number there.
+    // Legacy packages (no per-INF list): vendorVersion is the driver version (verified on the
+    // XPS 15 9570: Realtek package T2GDD 6.0.8991.1 installs DriverVer 6.0.8991.1).
     private static (DriverVersion Version, string HardwareId)? Match(DellComponent component, Device device)
     {
-        foreach (var inf in component.Inf.Where(i => i.InfType is "base" or "component"))
+        foreach (var inf in component.Inf)
         {
-            if (DriverVersion.TryParse(inf.Version, out var version)
+            var versionText = inf.InfType switch
+            {
+                "base" or "component" => inf.Version,
+                DellInf.Legacy => component.VendorVersion,
+                _ => null,
+            };
+            if (DriverVersion.TryParse(versionText, out var version)
                 && HardwareIdMatcher.FindMatch(device, inf.HardwareIds) is { } matchedId)
             {
                 return (version, matchedId);
