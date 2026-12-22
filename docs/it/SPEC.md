@@ -125,12 +125,12 @@ Opzioni comuni: `--json`, `--yes`, `--allow-source-change`, `--restore-point`, `
 | 1 | Errore |
 | 2 | Aggiornamenti disponibili (`scan`) |
 | 3 | Installato, riavvio necessario |
-| 4 | Parziale: alcuni elementi non riusciti |
+| 4 | Parziale: alcuni elementi non riusciti, oppure (`scan`) una fonte non è stata controllata e non ci sono aggiornamenti |
 | 5 | Servono i privilegi di amministratore |
 
 ## 8. Privacy, attività in background, aggiornamento dell'app
 
-- **Nessuna telemetria.** Traffico di rete solo verso i cataloghi ufficiali e GitHub. L'inventario hardware non viene mai inviato a nessuno.
+- **Nessuna telemetria.** Traffico di rete solo verso i cataloghi ufficiali, GitHub e, tramite Windows, i server di revoca dei certificati (CRL/OCSP) delle autorità che hanno firmato quei cataloghi. L'inventario hardware non viene mai inviato a nessuno.
 - Log in `%LOCALAPPDATA%\FenoUpdater\logs`, senza dati sensibili; tasto "Apri cartella log".
 - Impostazioni in `%APPDATA%\FenoUpdater\settings.json`, condivise da GUI e riga di comando.
 - **Scansione periodica:** al primo avvio si chiede "Vuoi controllare automaticamente gli aggiornamenti?" → **Settimanale (consigliato)** / Giornaliero / Mensile / Annuale / Mai. Realizzata come attività dell'Utilità di pianificazione di Windows, per l'utente corrente, che esegue `fenoupdater scan --notify` (notifica di Windows). Nessun servizio sempre attivo, nessuna icona nell'area di notifica.

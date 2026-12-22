@@ -125,12 +125,12 @@ Common options: `--json`, `--yes`, `--allow-source-change`, `--restore-point`, `
 | 1 | Error |
 | 2 | Updates available (`scan`) |
 | 3 | Installed, restart required |
-| 4 | Partial: some items failed |
+| 4 | Partial: some items failed, or (`scan`) a source could not be checked and there are no updates |
 | 5 | Administrator rights required |
 
 ## 8. Privacy, background work, self-update
 
-- **No telemetry.** Network traffic only to official catalogs and GitHub. Hardware inventory is never sent anywhere.
+- **No telemetry.** Network traffic only to official catalogs, GitHub and, through Windows, the certificate revocation servers (CRL/OCSP) of the authorities that signed those catalogs. Hardware inventory is never sent anywhere.
 - Logs in `%LOCALAPPDATA%\FenoUpdater\logs`, no secrets; "Open log folder" button.
 - Settings in `%APPDATA%\FenoUpdater\settings.json`, shared by GUI and CLI.
 - **Scheduled scan:** on first run ask "Check for updates automatically?" → **Weekly (recommended)** / Daily / Monthly / Yearly / Never. Implemented as a per-user Windows Task Scheduler task running `fenoupdater scan --notify` (toast notification). No resident service, no tray icon.

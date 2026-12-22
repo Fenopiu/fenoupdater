@@ -82,7 +82,12 @@ Covered by `Xps9570RealDevicesTests`. The graphics drivers will be attributed on
 ## Integrity
 
 - Each package has a SHA-256 in the catalog; the download size equals `size` (observed). Compare hashes case-insensitively.
-- The per-model CAB hash is in the index, and the index CAB carries an embedded Authenticode signature (Dell Technologies, Sectigo chain; observed in raw bytes). Chain of trust: signed index → per-model CAB hash → package hash + package Authenticode.
+- The per-model CAB hash is in the index, and the index CAB carries an embedded Authenticode signature. Signer checked on 2026-12-22: `CN=Dell Technologies Inc., OU=DUP Client Creation Service, O=Dell Technologies Inc.`, issued by DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, timestamped by Sectigo. Chain of trust: signed index → per-model CAB hash → package hash + package Authenticode.
+- How the scan applies it (`DellDriverProvider`):
+  1. Download the index (cached up to 12 h) and verify it with `WinVerifyTrust`, revocation checked on the whole chain. The signer's single `O=` attribute must be exactly `Dell Technologies Inc.`. Otherwise the Dell source fails as an integrity error and the scan continues without it.
+  2. Extract it with the system `expand.exe`; exactly one XML file is accepted.
+  3. Download the per-model CAB only if its SHA-256 equals the one in the index (cached by hash).
+  4. Downloads use HTTPS on the default port to `downloads.dell.com` / `dl.dell.com` only. Redirects are checked hop by hop and size is capped at 50 MB.
 - The detached `.sign` files return 404. Do not depend on them.
 
 ## Installation (Dell Update Packages)
@@ -119,7 +124,7 @@ Covered by `Xps9570RealDevicesTests`. The graphics drivers will be attributed on
 |---|---|
 | `DellCatalogParser.ParseIndex` / `ParseCatalog` (Core) | ✅ tested on trimmed real fixtures |
 | `DellCandidateMapper` (OS + model filter, hardware id match, INF version) | ✅ tested |
-| Download + cache + CAB extraction + hash/signature verification | ⏳ next |
+| Download + cache + CAB extraction + hash/signature verification | ✅ Core tested with fakes; `expand.exe` and `WinVerifyTrust` to verify on the XPS |
 | BIOS/firmware mapping to the installed version | ⏳ open question 2 |
 | DUP installer (elevated helper) | ⏳ later |
 

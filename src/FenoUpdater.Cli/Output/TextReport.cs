@@ -31,6 +31,22 @@ internal static class TextReport
             : Format(Strings.Summary_None, result.Devices.Count));
     }
 
+    /// <summary>Sources that could not be checked, in plain words. Written to stderr so stdout stays the report.</summary>
+    public static void WriteSourceErrors(TextWriter errors, ScanResult result)
+    {
+        foreach (var error in result.ProviderErrors)
+        {
+            var text = error.Reason switch
+            {
+                ProviderFailure.Integrity => Strings.SourceError_Integrity,
+                ProviderFailure.Network => Strings.SourceError_Network,
+                ProviderFailure.Timeout => Strings.SourceError_Timeout,
+                _ => Strings.SourceError_Unexpected,
+            };
+            errors.WriteLine(Format(text, error.Source.DisplayName));
+        }
+    }
+
     private static void WriteDevice(TextWriter output, DeviceAnalysis analysis, DriverCandidate? updateAllTarget)
     {
         var device = analysis.Device;
